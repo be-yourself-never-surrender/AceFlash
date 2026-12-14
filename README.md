@@ -29,6 +29,7 @@
   <img src="https://img.shields.io/badge/Offline-100%25_(No_Internet_Permission)-18191E?style=flat-square&labelColor=090A0D" alt="100% Offline" />
   <img src="https://img.shields.io/badge/Languages-English_(Default)_%2B_Indonesia-18191E?style=flat-square&labelColor=090A0D" alt="English and Indonesian" />
   <img src="https://img.shields.io/badge/BLE-BE80_%2B_CE80-18191E?style=flat-square&labelColor=090A0D" alt="Insta360 BLE" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-18191E?style=flat-square&labelColor=090A0D" alt="MIT License" /></a>
 </p>
 
 <p>
@@ -198,6 +199,12 @@ The compiled debug APK is generated at `app/build/outputs/apk/debug/app-debug.ap
 - **Condition Templates & Persistent Calibration**: Includes the full v1.5 template library, permanent save/reset controls, and verified `16/16` unit test suite.
 
 </details>
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
