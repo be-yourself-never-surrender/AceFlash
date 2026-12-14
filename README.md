@@ -126,19 +126,17 @@ Gunakan jalur ini jika kamera tidak muncul saat pemindaian langsung:
 
 Kalibrasi bawaan AceFlash (`Shutter Dulu +50 ms`, `Blip 240 ms`) disetel berdasarkan timing aktual sinyal BLE shutter Ace Pro 2:
 
-```mermaid
-sequenceDiagram
-    participant Cam as Insta360 Ace Pro 2
-    participant App as AceFlash (Android BLE)
-    participant LED as Hardware LED + Softbox
+| Waktu | Perangkat | Peristiwa |
+| :--- | :--- | :--- |
+| `T = 0 ms` | Insta360 Ace Pro 2 -> AceFlash | Tombol shutter fisik ditekan, sinyal BLE `BE80` diterima HP |
+| `T = +50 ms` | AceFlash -> Hardware LED | LED HP (+ Layar Softbox bila aktif) menyala di tingkat `10% - 100%` |
+| `T = +100 ms` | Insta360 Ace Pro 2 | Sensor kamera membuka eksposur foto saat LED sudah terang penuh |
+| `T = +200 ms` | Insta360 Ace Pro 2 | Eksposur selesai, kamera mulai menyimpan hasil foto ke kartu memori |
+| `T = +290 ms` | AceFlash -> Hardware LED | Durasi `240 ms` tuntas, LED langsung padam otomatis |
 
-    Note over Cam,LED: T = 0 ms (Tombol shutter fisik ditekan)
-    Cam->>App: Notifikasi BLE Capture Active (BE80)
-    Note over App: Jeda sync terkalibrasi (+50 ms)
-    App->>LED: LED ON (10% - 100%)
-    Note over Cam: T = +100 ms sampai +200 ms (Eksposur frame)
-    Note over LED: T = +290 ms (Durasi 240 ms selesai)
-    App->>LED: LED OFF otomatis (tidak menunggu save 37MP)
+```text
+Ace Pro 2 : [Shutter Ditekan] ----(100ms)---- [Eksposur Frame 100ms] ---- [Simpan File]
+AceFlash  : [BLE RX 0ms] --(+50ms)-- [========== LED ON 240ms ==========] [LED OFF]
 ```
 
 <details>
