@@ -14,7 +14,7 @@
 <br />
 
 <p>
-  <a href="https://github.com/be-yourself-never-surrender/AceFlash/raw/main/releases/AceFlash-v1.5.0.apk">
+  <a href="https://github.com/be-yourself-never-surrender/AceFlash/releases/latest/download/AceFlash-v1.5.0.apk">
     <img src="https://img.shields.io/badge/DOWNLOAD_APK-v1.5.0_(6.2_MB)-F5A524?style=for-the-badge&logo=android&logoColor=0B0803" alt="Download AceFlash v1.5.0 APK" />
   </a>
   &nbsp;
@@ -48,9 +48,9 @@
 
 | Paket | Versi | Ukuran | Kompatibilitas | Unduhan Langsung |
 | :--- | :--- | :--- | :--- | :--- |
-| `AceFlash-v1.5.0.apk` | **v1.5.0** | `6.2 MB` | Android 8.0+ semua merk (multi-level LED aktif di Android 13+) | [**Download APK**](https://github.com/be-yourself-never-surrender/AceFlash/raw/main/releases/AceFlash-v1.5.0.apk) |
+| `AceFlash-v1.5.0.apk` | **v1.5.0** | `6.2 MB` | Android 8.0+ semua merk (multi-level LED aktif di Android 13+) | [**Download APK**](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest/download/AceFlash-v1.5.0.apk) |
 
-1. Klik tombol **[DOWNLOAD APK v1.5.0](https://github.com/be-yourself-never-surrender/AceFlash/raw/main/releases/AceFlash-v1.5.0.apk)** di atas (atau melalui menu [Releases](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest)).
+1. Klik tombol **[DOWNLOAD APK v1.5.0](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest/download/AceFlash-v1.5.0.apk)** di atas (atau melalui menu [Releases](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest)).
 2. Buka file `AceFlash-v1.5.0.apk` di HP Android dan izinkan pemasangan dari sumber tidak dikenal jika diminta.
 3. Jalankan **AceFlash**, izinkan akses Bluetooth (dan Mikrofon hanya jika ingin memakai pemicu tepuk tangan). Aplikasi tidak meminta izin internet sama sekali.
 
