@@ -1,0 +1,27 @@
+name: Publish AceFlash Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish GitHub Release with APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          APK_FILE=$(ls releases/AceFlash-*.apk | sort -V | tail -n 1)
+          gh release create "$TAG" "$APK_FILE" \
+            --title "AceFlash ${TAG}" \
+            --notes "Rilis resmi AceFlash ${TAG} untuk Insta360 Ace Pro 2. 100% offline, ringan (6.2 MB), mendukung Android 8.0+ (multi-level LED pada Android 13+)." \
+            --latest

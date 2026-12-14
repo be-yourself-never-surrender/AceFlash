@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AceFlash</string>
+    <string name="tab_flash">Flash</string>
+    <string name="tab_template">Template</string>
+    <string name="tab_camera">Kamera</string>
+
+    <string name="status_disconnected">Belum terhubung</string>
+    <string name="status_scanning">Mencari Ace Pro 2...</string>
+    <string name="status_connecting">Menyambungkan...</string>
+    <string name="status_connected">Terhubung</string>
+    <string name="status_remote_waiting">Siap dipair dari kamera</string>
+    <string name="status_remote_connected">Remote GPS terhubung</string>
+
+    <string name="btn_fire_photo">Jepret + Flash</string>
+    <string name="btn_test_flash">Tes Kilat</string>
+    <string name="btn_torch_override">Senter</string>
+    <string name="btn_scan">Cari Ace Pro 2</string>
+    <string name="btn_stop_scan">Hentikan Pencarian</string>
+    <string name="btn_disconnect">Putuskan</string>
+    <string name="btn_start_remote">Aktifkan Mode Remote GPS</string>
+    <string name="btn_stop_remote">Matikan Mode Remote GPS</string>
+    <string name="btn_copy_log">Salin Log</string>
+    <string name="btn_clear_log">Bersihkan</string>
+</resources>

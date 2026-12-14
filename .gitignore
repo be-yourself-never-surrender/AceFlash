@@ -1,0 +1,23 @@
+# Gradle & Android build artifacts
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Local environment & IDE files
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Signing secrets
+*.jks
+*.keystore
+
+# Root old APK snapshots & scratch handoff docs (only releases/AceFlash-v1.5.0.apk is tracked)
+/*.apk
+ACEFLASH_UIUX_*.md
