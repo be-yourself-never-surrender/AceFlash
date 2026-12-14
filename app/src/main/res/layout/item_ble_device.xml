@@ -75,7 +75,7 @@
         android:background="@drawable/bg_hw_key"
         android:gravity="center"
         android:paddingHorizontal="14dp"
-        android:text="Sambungkan"
+        android:text="@string/device_connect"
         android:textColor="@color/text_primary"
         android:textSize="12sp"
         android:textStyle="bold" />

@@ -1,25 +1,222 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AceFlash</string>
+
+    <!-- Bottom Nav Tabs -->
     <string name="tab_flash">Flash</string>
-    <string name="tab_template">Template</string>
-    <string name="tab_camera">Kamera</string>
+    <string name="tab_template">Templates</string>
+    <string name="tab_camera">Camera</string>
 
-    <string name="status_disconnected">Belum terhubung</string>
-    <string name="status_scanning">Mencari Ace Pro 2...</string>
-    <string name="status_connecting">Menyambungkan...</string>
-    <string name="status_connected">Terhubung</string>
-    <string name="status_remote_waiting">Siap dipair dari kamera</string>
-    <string name="status_remote_connected">Remote GPS terhubung</string>
+    <!-- Top Header & Content Descriptions -->
+    <string name="header_not_connected">Not connected · Tap to connect</string>
+    <string name="header_connected_fmt">%1$s · Connected%2$s</string>
+    <string name="header_remote_connected">Ace Pro 2 · GPS Remote</string>
+    <string name="header_connecting">Connecting to Ace Pro 2...</string>
+    <string name="header_scanning">Scanning nearby cameras...</string>
+    <string name="header_remote_ready">GPS Remote ready to pair from camera</string>
+    <string name="cd_standby_mode">OLED Dark Standby Mode</string>
+    <string name="cd_advanced_settings">Advanced Settings</string>
+    <string name="cd_manual_torch">Manual Torch</string>
+    <string name="cd_back">Back</string>
 
-    <string name="btn_fire_photo">Jepret + Flash</string>
-    <string name="btn_test_flash">Tes Kilat</string>
-    <string name="btn_torch_override">Senter</string>
-    <string name="btn_scan">Cari Ace Pro 2</string>
-    <string name="btn_stop_scan">Hentikan Pencarian</string>
-    <string name="btn_disconnect">Putuskan</string>
-    <string name="btn_start_remote">Aktifkan Mode Remote GPS</string>
-    <string name="btn_stop_remote">Matikan Mode Remote GPS</string>
-    <string name="btn_copy_log">Salin Log</string>
-    <string name="btn_clear_log">Bersihkan</string>
+    <!-- Hero & Mode Rail -->
+    <string name="mode_photo">Photo</string>
+    <string name="mode_video">Video</string>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_hint_photo">Ready for Ace Pro 2 physical shutter (crisp flash blip)</string>
+    <string name="mode_hint_video">Steady fill-light while recording, auto-off on stop</string>
+    <string name="mode_hint_auto">Automatically switches between Photo flash and Video fill</string>
+    <string name="hero_subtitle_reactive_off">Camera shutter trigger is currently off</string>
+    <string name="hero_title_video_fmt">Video Light · %1$d%%</string>
+    <string name="hero_title_photo_fmt">%1$s · %2$d ms</string>
+    <string name="hero_status_firing_fmt">FIRING %1$d%% · %2$d%%</string>
+    <string name="hero_status_rec_fmt">REC %1$02d:%2$02d · %3$d%%</string>
+    <string name="hero_status_shooting_fmt">SHOOTING · %1$d%%</string>
+    <string name="hero_status_ready_fmt">READY · %1$d%%</string>
+    <string name="hero_status_offline_fmt">OFFLINE · %1$d%%</string>
+    <string name="shutter_spec_video_fmt">Video Fill · %1$d%%</string>
+
+    <!-- Main Action Buttons -->
+    <string name="btn_fire_photo">Shutter + Flash</string>
+    <string name="btn_test_flash">Test Flash</string>
+    <string name="btn_torch_override">Torch</string>
+    <string name="btn_scan">Scan Ace Pro 2</string>
+    <string name="btn_stop_scan">Stop Scanning</string>
+    <string name="btn_disconnect">Disconnect</string>
+    <string name="btn_start_remote">Enable GPS Remote Mode</string>
+    <string name="btn_stop_remote">Disable GPS Remote Mode</string>
+    <string name="btn_copy_log">Copy</string>
+    <string name="btn_clear_log">Clear</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_save_settings">Save Settings</string>
+    <string name="btn_as_template">As Template</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_reset_default">Reset Default</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+
+    <!-- Section: Flash Styles -->
+    <string name="sec_flash_styles">Flash Style</string>
+    <string name="flash_snap_title">Quick Snap</string>
+    <string name="flash_snap_sub">Crisp single blip, 240 ms</string>
+    <string name="flash_ttl_title">Double TTL</string>
+    <string name="flash_ttl_sub">2x metering pre-flash</string>
+    <string name="flash_redeye_title">Anti Red-Eye</string>
+    <string name="flash_redeye_sub">3x soft pre-blips</string>
+    <string name="flash_strobe_title">Strobe FX</string>
+    <string name="flash_strobe_sub">Creative multi-burst</string>
+    <string name="flash_fade_title">Soft Fade</string>
+    <string name="flash_fade_sub">Gentle portrait decay</string>
+    <string name="flash_night_title">Night &amp; HDR</string>
+    <string name="flash_night_sub">Steady low-light hold</string>
+
+    <!-- Section: Light Settings -->
+    <string name="sec_light_settings">Light Controls</string>
+    <string name="label_flash_duration">Flash Duration</string>
+    <string name="hint_dur_fast">· Fast snap</string>
+    <string name="hint_dur_ideal">· Ideal sync</string>
+    <string name="hint_dur_soft">· Soft exposure</string>
+    <string name="hint_dur_night">· Night &amp; HDR</string>
+    <string name="quick_240_ideal">240 · Ideal</string>
+    <string name="label_strobe_count">Burst Count</string>
+    <string name="label_strobe_gap">Burst Gap</string>
+    <string name="label_flash_power">Flash Power</string>
+    <string name="label_video_brightness">Video Brightness</string>
+    <string name="power_fixed_100">· Fixed 100%</string>
+    <string name="power_vid_max">· Max Output</string>
+    <string name="power_vid_balanced">· Balanced Fill</string>
+    <string name="power_vid_soft">· Soft Fill</string>
+    <string name="power_vid_subtle">· Subtle Accent</string>
+    <string name="power_photo_full">· 1/1 Full</string>
+    <string name="power_photo_strong">· 3/4 Strong</string>
+    <string name="power_photo_balanced">· 1/2 Balanced</string>
+    <string name="power_photo_fill">· 1/4 Fill</string>
+    <string name="power_photo_soft">· 1/8 Soft</string>
+    <string name="note_on_off_hardware">This phone LED supports standard On/Off mode (fixed 100% intensity).</string>
+
+    <!-- Screen Softbox -->
+    <string name="label_screen_bounce">Screen Softbox</string>
+    <string name="sub_screen_bounce">Sync display glow with LED</string>
+    <string name="bounce_off">Off</string>
+    <string name="bounce_off_sub">LED only</string>
+    <string name="bounce_white">White</string>
+    <string name="bounce_warm">Warm</string>
+
+    <!-- Section: Auto Triggers -->
+    <string name="sec_auto_triggers">Auto Triggers</string>
+    <string name="trig_reactive_title">Follow Ace Pro 2 Shutter</string>
+    <string name="trig_reactive_sub">Fires automatically when the physical camera shutter is pressed</string>
+    <string name="trig_volume_title">Volume Keys &amp; BT Remote</string>
+    <string name="trig_volume_sub">Press phone volume keys to trigger shutter + flash</string>
+    <string name="trig_clap_title">Clap / Voice Trigger</string>
+    <string name="trig_clap_sub">Clap once for hands-free remote flash trigger</string>
+    <string name="audio_level_fmt">Audio level · %1$d%%</string>
+    <string name="btn_test_clap">Test Clap</string>
+    <string name="audio_sens_fmt">Sensitivity: %1$d%%</string>
+    <string name="trig_interval_title">Auto Interval</string>
+    <string name="trig_interval_sub_idle">Repeat shots every few seconds</string>
+    <string name="trig_interval_sub_active_fmt">Active · auto shot every %1$d sec</string>
+    <string name="interval_gap_fmt">Shot interval: %1$d sec</string>
+
+    <!-- Section: Settings & Templates Quick Bar -->
+    <string name="sec_settings_templates">Settings &amp; Templates</string>
+
+    <!-- Tab 2: Templates -->
+    <string name="tpl_active_custom_badge">ACTIVE CUSTOM SETTINGS</string>
+    <string name="tpl_active_named_badge_fmt">ACTIVE TEMPLATE · %1$s</string>
+    <string name="tpl_active_spec_fmt">%1$s · Screen %2$s</string>
+    <string name="btn_save_as_template">Save as Template</string>
+    <string name="sec_my_templates">My Templates</string>
+    <string name="tpl_saved_count_fmt">%1$d saved</string>
+    <string name="tpl_empty_hint">No custom templates yet. Dial in your flash settings, then tap Save as Template above.</string>
+    <string name="sec_builtin_templates">Built-in Templates</string>
+    <string name="tpl_builtin_count">4 presets</string>
+    <string name="tpl_state_active">ACTIVE</string>
+    <string name="tpl_state_apply">APPLY</string>
+
+    <!-- Tab 3: Camera -->
+    <string name="cam_proto_direct">BLE DIRECT · BE80</string>
+    <string name="cam_proto_remote">GPS REMOTE · CE80</string>
+    <string name="cam_hero_idle_title">Connect Ace Pro 2</string>
+    <string name="cam_hero_idle_desc">Power on Ace Pro 2 on its main camera screen, then tap Scan below.</string>
+    <string name="cam_hero_connected_desc_fmt">Connected automatically%1$s</string>
+    <string name="cam_hero_batt_fmt"> · Battery %1$d%%</string>
+    <string name="cam_hero_remote_desc">Connected via Bluetooth GPS Remote</string>
+    <string name="cam_hero_scanning_title">Scanning Cameras...</string>
+    <string name="cam_hero_scanning_desc">Make sure Ace Pro 2 is powered on and nearby.</string>
+    <string name="cam_hero_connecting_title">Connecting...</string>
+    <string name="cam_hero_connecting_desc">Tap Accept if a pairing prompt appears on Ace Pro 2.</string>
+    <string name="sec_nearby_cameras">Nearby Cameras</string>
+    <string name="scan_count_fmt">%1$d found</string>
+    <string name="scan_empty_hint">No cameras detected yet. Make sure Bluetooth is enabled on both phone and Ace Pro 2.</string>
+    <string name="signal_very_strong">Very strong signal</string>
+    <string name="signal_strong">Strong signal</string>
+    <string name="signal_fair">Fair signal</string>
+    <string name="signal_weak">Weak signal</string>
+    <string name="device_connected">Connected</string>
+    <string name="device_connect">Connect</string>
+    <string name="sec_alt_connection">Alternative Connection</string>
+    <string name="gps_remote_title">GPS Remote Mode</string>
+    <string name="gps_remote_desc">Use if your camera does not appear in scan. Enable here, then on Ace Pro 2 swipe down -> Bluetooth Remote -> select Insta360 GPS Remote.</string>
+    <string name="remote_inactive">Inactive</string>
+    <string name="remote_error_fmt">Error: %1$s</string>
+    <string name="remote_connected">Connected to Ace Pro 2 via GPS Remote</string>
+    <string name="remote_advertising">Ready to pair. Select Insta360 GPS Remote on Ace Pro 2.</string>
+    <string name="remote_starting">Starting GPS Remote mode...</string>
+
+    <!-- Panel 4: Advanced Settings -->
+    <string name="adv_title">Advanced Settings</string>
+    <string name="sec_language">App Language</string>
+    <string name="lang_hint">Default is English. Switch anytime without losing saved settings or templates.</string>
+    <string name="lang_english">English</string>
+    <string name="lang_indonesian">Indonesia</string>
+    <string name="sec_sync_calibration">Phone Shutter Calibration</string>
+    <string name="sync_shutter_first">Shutter First</string>
+    <string name="sync_flash_first">Flash First</string>
+    <string name="label_delay_after_shutter">Delay After Shutter</string>
+    <string name="label_prefire_before_shutter">Pre-Fire Before Shutter</string>
+    <string name="sec_protocol_device">Protocol &amp; Device</string>
+    <string name="label_ble_protocol">BLE Protocol Format</string>
+    <string name="sw_fast_polling">Fast camera status polling (200 ms)</string>
+    <string name="sw_show_all_ble">Show all Bluetooth devices</string>
+    <string name="hw_flash_checking">Phone Flash Hardware: checking...</string>
+    <string name="hw_flash_unavailable">Phone Flash Hardware: Unavailable</string>
+    <string name="hw_flash_multilevel_fmt">Phone Flash Hardware: Multi-level active (1 to %1$d levels · Android 13+)</string>
+    <string name="hw_flash_standard">Phone Flash Hardware: Ready (standard On/Off)</string>
+    <string name="sec_diagnostics">Diagnostics &amp; BLE Log</string>
+    <string name="log_count_fmt">%1$d logs</string>
+    <string name="cmd_auth">Auth</string>
+    <string name="cmd_status">Status</string>
+    <string name="cmd_photo">Photo</string>
+    <string name="cmd_rec">Rec</string>
+    <string name="cmd_stop">Stop</string>
+    <string name="log_waiting">Waiting for Bluetooth activity...</string>
+
+    <!-- Modals -->
+    <string name="modal_save_tpl_title">Save New Template</string>
+    <string name="modal_save_tpl_desc">Save the current flash style, duration, sync timing, and brightness for 1-tap recall.</string>
+    <string name="modal_save_tpl_name_label">Template Name</string>
+    <string name="modal_save_tpl_name_hint">e.g. Night Street, Cafe, Indoor</string>
+    <string name="modal_save_tpl_tag_label">Condition Tag</string>
+    <string name="tag_night">Night</string>
+    <string name="tag_indoor">Indoor</string>
+    <string name="tag_outdoor">Outdoor</string>
+    <string name="tag_video">Video</string>
+    <string name="tag_creative">Creative</string>
+    <string name="btn_confirm_save_tpl">Save Template</string>
+
+    <string name="modal_reset_title">Reset to Defaults?</string>
+    <string name="modal_reset_desc">Flash style, blip duration (240 ms), sync order (Shutter First +50 ms), flash power, and BLE protocol will revert to factory defaults. Your saved templates stay safe.</string>
+    <string name="btn_confirm_reset">Yes, Reset</string>
+
+    <!-- OLED Standby Overlay -->
+    <string name="standby_ready_fmt">%1$s · Auto ready</string>
+    <string name="standby_not_connected">Not connected to camera</string>
+    <string name="standby_tap_exit">Tap screen to exit dark standby</string>
+
+    <!-- Toasts & Permissions -->
+    <string name="toast_ble_perm">Bluetooth permission is required to connect to Ace Pro 2.</string>
+    <string name="toast_mic_perm">Microphone permission is required for Clap / Voice trigger.</string>
+    <string name="toast_log_copied">BLE log copied to clipboard</string>
+    <string name="toast_enter_tpl_name">Please enter a template name first</string>
 </resources>

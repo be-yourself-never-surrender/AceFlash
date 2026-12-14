@@ -10,6 +10,7 @@ import com.aceflash.app.ble.CameraBleEvent
 import com.aceflash.app.ble.Insta360BleClient
 import com.aceflash.app.ble.Insta360Protocol
 import com.aceflash.app.ble.Insta360RemoteServer
+import com.aceflash.app.flash.AppLanguage
 import com.aceflash.app.flash.CameraOperatingMode
 import com.aceflash.app.flash.FlashController
 import com.aceflash.app.flash.FlashFireConfig
@@ -52,7 +53,8 @@ data class StudioSettings(
     val reactiveFlashMs: Long = 2200L,
     val statusPollingEnabled: Boolean = true,
     val showAllBleDevices: Boolean = false,
-    val wireFormat: Insta360Protocol.WireFormat = Insta360Protocol.WireFormat.HEADER16
+    val wireFormat: Insta360Protocol.WireFormat = Insta360Protocol.WireFormat.HEADER16,
+    val appLanguage: AppLanguage = AppLanguage.ENGLISH
 ) {
     fun toFireConfig(): FlashFireConfig = FlashFireConfig(
         type = flashType,
@@ -95,7 +97,9 @@ class AceFlashCoordinator(private val context: Context) {
     private val _userTemplates = MutableStateFlow(templateStore.loadUserTemplates())
     val userTemplates: StateFlow<List<FlashTemplate>> = _userTemplates.asStateFlow()
 
-    val builtInTemplates: List<FlashTemplate> = FlashTemplateCodec.builtInTemplates()
+    fun isIndonesian(): Boolean = _settings.value.appLanguage == AppLanguage.INDONESIAN
+
+    fun builtInTemplates(): List<FlashTemplate> = FlashTemplateCodec.builtInTemplates(isIndonesian())
 
     private val _activeTemplateId = MutableStateFlow<String?>(prefs.getString("active_tpl_id", null))
     val activeTemplateId: StateFlow<String?> = _activeTemplateId.asStateFlow()
@@ -144,7 +148,8 @@ class AceFlashCoordinator(private val context: Context) {
             reactiveFlashMs = prefs.getLong("reactive_ms", 2200L),
             statusPollingEnabled = prefs.getBoolean("poll_status", true),
             showAllBleDevices = prefs.getBoolean("show_all_ble", false),
-            wireFormat = wireFmt
+            wireFormat = wireFmt,
+            appLanguage = AppLanguage.fromTag(prefs.getString("app_lang", AppLanguage.ENGLISH.tag))
         )
     }
 
@@ -173,6 +178,12 @@ class AceFlashCoordinator(private val context: Context) {
         bleClient.setWireFormat(fmt)
     }
 
+    fun setAppLanguage(lang: AppLanguage) {
+        if (_settings.value.appLanguage == lang) return
+        updateSettings(clearActiveTemplate = false, commitSync = true) { it.copy(appLanguage = lang) }
+        packetLog.add("SYS", "App language switched to: ${lang.tag}")
+    }
+
     fun updateSettings(
         clearActiveTemplate: Boolean = true,
         commitSync: Boolean = false,
@@ -192,22 +203,27 @@ class AceFlashCoordinator(private val context: Context) {
      */
     fun saveCurrentSettingsExplicitly() {
         persistSettings(_settings.value, _activeTemplateId.value, commitSync = true)
-        packetLog.add("SYS", "Setelan tersimpan permanen: ${_settings.value.toFireConfig().describeTimeline()}")
-        _toastMessages.tryEmit("Pengaturan berhasil disimpan")
+        packetLog.add("SYS", "Settings saved: ${_settings.value.toFireConfig().describeTimeline()}")
+        _toastMessages.tryEmit(
+            if (isIndonesian()) "Pengaturan berhasil disimpan" else "Settings saved"
+        )
     }
 
     /**
      * Restores all active settings to factory defaults without deleting user Templates.
      */
     fun resetToDefaults() {
-        val defaults = StudioSettings()
+        val keepLang = _settings.value.appLanguage
+        val defaults = StudioSettings(appLanguage = keepLang)
         _settings.value = defaults
         _activeTemplateId.value = null
         persistSettings(defaults, null, commitSync = true)
         bleClient.setWireFormat(defaults.wireFormat)
         applySettingsToSubsystems(defaults)
-        packetLog.add("SYS", "Semua pengaturan dikembalikan ke default aplikasi.")
-        _toastMessages.tryEmit("Pengaturan dikembalikan ke default")
+        packetLog.add("SYS", "Settings restored to factory defaults.")
+        _toastMessages.tryEmit(
+            if (isIndonesian()) "Pengaturan dikembalikan ke default" else "Settings restored to defaults"
+        )
     }
 
     /**
@@ -222,8 +238,10 @@ class AceFlashCoordinator(private val context: Context) {
         templateStore.saveUserTemplates(updated)
         _activeTemplateId.value = tpl.id
         persistSettings(_settings.value, tpl.id, commitSync = true)
-        packetLog.add("TPL", "Template disimpan: '${tpl.name}' [${tpl.conditionTag}]")
-        _toastMessages.tryEmit("Template '${tpl.name}' tersimpan")
+        packetLog.add("TPL", "Template saved: '${tpl.name}' [${tpl.conditionTag}]")
+        _toastMessages.tryEmit(
+            if (isIndonesian()) "Template '${tpl.name}' tersimpan" else "Template '${tpl.name}' saved"
+        )
         return tpl
     }
 
@@ -257,8 +275,10 @@ class AceFlashCoordinator(private val context: Context) {
             )
         }
         bleClient.setWireFormat(tpl.wireFormat)
-        packetLog.add("TPL", "Template aktif: '${tpl.name}' (${tpl.summarySpec()})")
-        _toastMessages.tryEmit("Template '${tpl.name}' diterapkan")
+        packetLog.add("TPL", "Template active: '${tpl.name}' (${tpl.summarySpec(isIndonesian())})")
+        _toastMessages.tryEmit(
+            if (isIndonesian()) "Template '${tpl.name}' diterapkan" else "Template '${tpl.name}' applied"
+        )
     }
 
     fun deleteUserTemplate(templateId: String) {
@@ -270,8 +290,10 @@ class AceFlashCoordinator(private val context: Context) {
             _activeTemplateId.value = null
             persistSettings(_settings.value, null, commitSync = true)
         }
-        packetLog.add("TPL", "Template dihapus: '${target.name}'")
-        _toastMessages.tryEmit("Template '${target.name}' dihapus")
+        packetLog.add("TPL", "Template deleted: '${target.name}'")
+        _toastMessages.tryEmit(
+            if (isIndonesian()) "Template '${target.name}' dihapus" else "Template '${target.name}' deleted"
+        )
     }
 
     private fun persistSettings(next: StudioSettings, activeTplId: String?, commitSync: Boolean) {
@@ -295,6 +317,7 @@ class AceFlashCoordinator(private val context: Context) {
             .putBoolean("poll_status", next.statusPollingEnabled)
             .putBoolean("show_all_ble", next.showAllBleDevices)
             .putString("wire_fmt", next.wireFormat.name)
+            .putString("app_lang", next.appLanguage.tag)
             .putString("active_tpl_id", activeTplId)
 
         if (commitSync) {

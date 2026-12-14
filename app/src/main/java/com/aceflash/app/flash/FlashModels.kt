@@ -1,84 +1,123 @@
 package com.aceflash.app.flash
 
+enum class AppLanguage(val tag: String) {
+    ENGLISH("en"),
+    INDONESIAN("id");
+
+    companion object {
+        fun fromTag(tag: String?): AppLanguage =
+            entries.firstOrNull { it.tag.equals(tag, ignoreCase = true) || (it == INDONESIAN && tag.equals("in", ignoreCase = true)) }
+                ?: ENGLISH
+    }
+}
+
 /**
  * Supported photography flash profiles for AceFlash v1.3+.
  */
 enum class FlashType(
     val id: String,
     val title: String,
+    val titleId: String,
     val shortDesc: String
 ) {
     SNAP_BLIP(
         id = "snap_blip",
-        title = "Kilat Cepat",
-        shortDesc = "1x kilat tajam ala flash kamera asli, pas untuk Ace Pro 2."
+        title = "Quick Snap",
+        titleId = "Kilat Cepat",
+        shortDesc = "Crisp single flash blip tuned for Ace Pro 2."
     ),
     TTL_DOUBLE(
         id = "ttl_double",
         title = "Double TTL",
-        shortDesc = "Pre-flash singkat untuk metering, lalu kilat utama 100%."
+        titleId = "Double TTL",
+        shortDesc = "Short metering pre-flash followed by full main flash."
     ),
     RED_EYE(
         id = "red_eye",
         title = "Anti Red-Eye",
-        shortDesc = "3x pre-blip lembut anti mata merah sebelum kilat utama."
+        titleId = "Anti Red-Eye",
+        shortDesc = "3x gentle pre-blips before the main exposure flash."
     ),
     STROBE_MULTI(
         id = "strobe_multi",
         title = "Strobe FX",
-        shortDesc = "Kilat beruntun cepat untuk foto Long Exposure dan motion trail."
+        titleId = "Strobe FX",
+        shortDesc = "Rapid multi-burst pulses for long exposure and motion trails."
     ),
     SOFT_FADE(
         id = "soft_fade",
-        title = "Redup Halus",
-        shortDesc = "Kilat penuh lalu meredup lembut agar subjek portrait tidak silau."
+        title = "Soft Fade",
+        titleId = "Redup Halus",
+        shortDesc = "Full peak flash with smooth decay for portrait comfort."
     ),
     NIGHT_HDR(
         id = "night_hdr",
-        title = "Malam & HDR",
-        shortDesc = "Cahaya stabil lebih lama khusus mode Night Shot dan HDR."
+        title = "Night & HDR",
+        titleId = "Malam & HDR",
+        shortDesc = "Longer steady light tailored for Night Shot and HDR."
     );
+
+    fun localizedTitle(isIndonesian: Boolean): String = if (isIndonesian) titleId else title
 
     companion object {
         fun fromId(id: String?): FlashType = entries.firstOrNull { it.id == id } ?: SNAP_BLIP
     }
 }
 
-enum class SyncOrder(val id: String, val label: String) {
-    SHUTTER_FIRST("shutter_first", "Shutter Dulu"),
-    FLASH_FIRST("flash_first", "Flash Dulu");
+enum class SyncOrder(val id: String, val label: String, val labelId: String) {
+    SHUTTER_FIRST("shutter_first", "Shutter First", "Shutter Dulu"),
+    FLASH_FIRST("flash_first", "Flash First", "Flash Dulu");
+
+    fun localizedLabel(isIndonesian: Boolean): String = if (isIndonesian) labelId else label
 
     companion object {
         fun fromId(id: String?): SyncOrder = entries.firstOrNull { it.id == id } ?: SHUTTER_FIRST
     }
 }
 
-enum class CameraOperatingMode(val id: String, val label: String, val hint: String) {
+enum class CameraOperatingMode(
+    val id: String,
+    val label: String,
+    val labelId: String,
+    val hint: String,
+    val hintId: String
+) {
     PHOTO_BLIP(
         id = "photo_blip",
-        label = "Foto",
-        hint = "Siap ikut tombol fisik Ace Pro 2 (kilat tajam lalu mati)"
+        label = "Photo",
+        labelId = "Foto",
+        hint = "Ready for Ace Pro 2 physical shutter (crisp flash blip)",
+        hintId = "Siap ikut tombol fisik Ace Pro 2 (kilat tajam lalu mati)"
     ),
     VIDEO_FILL(
         id = "video_fill",
         label = "Video",
-        hint = "Menyala stabil saat rekam video, mati saat berhenti"
+        labelId = "Video",
+        hint = "Steady fill-light while recording, auto-off on stop",
+        hintId = "Menyala stabil saat rekam video, mati saat berhenti"
     ),
     AUTO(
         id = "auto",
-        label = "Otomatis",
-        hint = "Otomatis bedakan kilat Foto vs lampu Video dari kamera"
+        label = "Auto",
+        labelId = "Otomatis",
+        hint = "Automatically switches between Photo flash and Video fill",
+        hintId = "Otomatis bedakan kilat Foto vs lampu Video dari kamera"
     );
+
+    fun localizedLabel(isIndonesian: Boolean): String = if (isIndonesian) labelId else label
+    fun localizedHint(isIndonesian: Boolean): String = if (isIndonesian) hintId else hint
 
     companion object {
         fun fromId(id: String?): CameraOperatingMode = entries.firstOrNull { it.id == id } ?: PHOTO_BLIP
     }
 }
 
-enum class ScreenBounceMode(val id: String, val label: String) {
-    OFF("off", "Mati"),
-    WHITE("white", "Putih"),
-    WARM("warm", "Hangat");
+enum class ScreenBounceMode(val id: String, val label: String, val labelId: String) {
+    OFF("off", "Off", "Mati"),
+    WHITE("white", "White", "Putih"),
+    WARM("warm", "Warm", "Hangat");
+
+    fun localizedLabel(isIndonesian: Boolean): String = if (isIndonesian) labelId else label
 
     companion object {
         fun fromId(id: String?): ScreenBounceMode = entries.firstOrNull { it.id == id } ?: OFF

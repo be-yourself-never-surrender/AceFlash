@@ -29,17 +29,22 @@ data class FlashTemplate(
     val volumeTriggerEnabled: Boolean,
     val wireFormat: Insta360Protocol.WireFormat
 ) {
-    fun summarySpec(): String {
+    fun summarySpec(isIndonesian: Boolean = false): String {
         val power = if (cameraMode == CameraOperatingMode.VIDEO_FILL) {
             videoStrengthPercent
         } else {
             photoStrengthPercent
         }
         return if (cameraMode == CameraOperatingMode.VIDEO_FILL) {
-            "Video · Lampu $power% · Layar ${screenBounceMode.label}"
+            if (isIndonesian) {
+                "Video · Lampu $power% · Layar ${screenBounceMode.localizedLabel(true)}"
+            } else {
+                "Video · Light $power% · Screen ${screenBounceMode.localizedLabel(false)}"
+            }
         } else {
-            val orderShort = if (syncOrder == SyncOrder.FLASH_FIRST) "Flash Dulu" else "Shutter Dulu"
-            "${flashType.title} · ${blipDurationMs}ms · $power% · $orderShort +${syncOffsetMs}ms"
+            val orderShort = syncOrder.localizedLabel(isIndonesian)
+            val title = flashType.localizedTitle(isIndonesian)
+            "$title · ${blipDurationMs}ms · $power% · $orderShort +${syncOffsetMs}ms"
         }
     }
 
@@ -141,11 +146,11 @@ object FlashTemplateCodec {
         }
     }
 
-    fun builtInTemplates(): List<FlashTemplate> = listOf(
+    fun builtInTemplates(isIndonesian: Boolean = false): List<FlashTemplate> = listOf(
         FlashTemplate(
             id = "builtin_street_night",
-            name = "Street Malam · Ace Pro 2",
-            conditionTag = "Malam",
+            name = if (isIndonesian) "Street Malam · Ace Pro 2" else "Night Street · Ace Pro 2",
+            conditionTag = if (isIndonesian) "Malam" else "Night",
             isBuiltIn = true,
             cameraMode = CameraOperatingMode.PHOTO_BLIP,
             flashType = FlashType.SNAP_BLIP,
@@ -163,7 +168,7 @@ object FlashTemplateCodec {
         ),
         FlashTemplate(
             id = "builtin_portrait_indoor",
-            name = "Portrait Indoor Lembut",
+            name = if (isIndonesian) "Portrait Indoor Lembut" else "Soft Indoor Portrait",
             conditionTag = "Indoor",
             isBuiltIn = true,
             cameraMode = CameraOperatingMode.PHOTO_BLIP,
@@ -182,8 +187,8 @@ object FlashTemplateCodec {
         ),
         FlashTemplate(
             id = "builtin_lowlight_hdr",
-            name = "Gelap Total & HDR",
-            conditionTag = "Malam",
+            name = if (isIndonesian) "Gelap Total & HDR" else "Low-Light & HDR",
+            conditionTag = if (isIndonesian) "Malam" else "Night",
             isBuiltIn = true,
             cameraMode = CameraOperatingMode.PHOTO_BLIP,
             flashType = FlashType.NIGHT_HDR,

@@ -2,169 +2,170 @@
 
 <br />
 
-<img src="app/src/main/res/drawable-nodpi/img_ace_pro_studio.webp" alt="AceFlash Studio Companion for Insta360 Ace Pro 2" width="560" />
+<img src="app/src/main/res/drawable-nodpi/img_fresnel_emitter.webp" alt="AceFlash Optical Xenon Emitter" width="128" />
 
 <h1>AceFlash</h1>
 
 <p>
-  <strong>Wireless Automated Photo Flash &amp; Video Fill-Light untuk Insta360 Ace Pro 2</strong><br />
-  Ubah HP Android nganggur jadi flash kamera otomatis lewat Bluetooth Low Energy (BLE). Ringan, presisi, dan 100% offline.
+  <strong>Wireless Automated Photo Flash &amp; Video Fill-Light for Insta360 Ace Pro 2</strong><br />
+  Turn any spare Android phone into a precision BLE wireless camera flash and studio fill-light. Lightweight, fast, and 100% offline.
 </p>
 
 <br />
 
 <p>
-  <a href="https://github.com/be-yourself-never-surrender/AceFlash/releases/latest/download/AceFlash-v1.5.0.apk">
-    <img src="https://img.shields.io/badge/DOWNLOAD_APK-v1.5.0_(6.2_MB)-F5A524?style=for-the-badge&logo=android&logoColor=0B0803" alt="Download AceFlash v1.5.0 APK" />
+  <a href="https://github.com/be-yourself-never-surrender/AceFlash/releases/latest/download/AceFlash-v1.5.5.apk">
+    <img src="https://img.shields.io/badge/DOWNLOAD_APK-v1.5.5_(6.3_MB)-F5A524?style=for-the-badge&logo=android&logoColor=0B0803" alt="Download AceFlash v1.5.5 APK" />
   </a>
   &nbsp;
   <a href="https://github.com/be-yourself-never-surrender/AceFlash/releases/latest">
-    <img src="https://img.shields.io/badge/GITHUB_RELEASES-v1.5.0-22D39B?style=for-the-badge&logo=github&logoColor=041610" alt="GitHub Releases v1.5.0" />
+    <img src="https://img.shields.io/badge/GITHUB_RELEASES-v1.5.5-22D39B?style=for-the-badge&logo=github&logoColor=041610" alt="GitHub Releases v1.5.5" />
   </a>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Version-1.5.0-18191E?style=flat-square&labelColor=090A0D" alt="Version 1.5.0" />
+  <img src="https://img.shields.io/badge/Version-1.5.5-18191E?style=flat-square&labelColor=090A0D" alt="Version 1.5.5" />
   <img src="https://img.shields.io/badge/Android-8.0%2B_(API_26)-18191E?style=flat-square&labelColor=090A0D" alt="Android 8.0+" />
-  <img src="https://img.shields.io/badge/Size-6.2_MB-18191E?style=flat-square&labelColor=090A0D" alt="APK Size 6.2 MB" />
   <img src="https://img.shields.io/badge/Offline-100%25_(No_Internet_Permission)-18191E?style=flat-square&labelColor=090A0D" alt="100% Offline" />
+  <img src="https://img.shields.io/badge/Languages-English_(Default)_%2B_Indonesia-18191E?style=flat-square&labelColor=090A0D" alt="English and Indonesian" />
   <img src="https://img.shields.io/badge/BLE-BE80_%2B_CE80-18191E?style=flat-square&labelColor=090A0D" alt="Insta360 BLE" />
 </p>
 
 <p>
-  <a href="#unduh--pasang">Unduh &amp; Pasang</a> &nbsp;&middot;&nbsp;
-  <a href="#fitur-utama">Fitur Utama</a> &nbsp;&middot;&nbsp;
-  <a href="#6-gaya-kilat-studio">Gaya Kilat</a> &nbsp;&middot;&nbsp;
-  <a href="#cara-menghubungkan-ke-ace-pro-2">Cara Konek</a> &nbsp;&middot;&nbsp;
-  <a href="#sinkronisasi-ble-real-time">Alur Timing</a> &nbsp;&middot;&nbsp;
-  <a href="#build-dari-source">Build</a>
+  <a href="#download--install">Download</a> &nbsp;&middot;&nbsp;
+  <a href="#key-features">Features</a> &nbsp;&middot;&nbsp;
+  <a href="#6-studio-flash-styles">Flash Styles</a> &nbsp;&middot;&nbsp;
+  <a href="#connecting-to-ace-pro-2">Quick Setup</a> &nbsp;&middot;&nbsp;
+  <a href="#real-time-ble-sync-timing">BLE Timing</a> &nbsp;&middot;&nbsp;
+  <a href="#build-from-source">Build</a>
 </p>
 
 </div>
 
 ---
 
-## Unduh & Pasang
+## Download & Install
 
-| Paket | Versi | Ukuran | Kompatibilitas | Unduhan Langsung |
+| Package | Version | Size | Compatibility | Direct Download |
 | :--- | :--- | :--- | :--- | :--- |
-| `AceFlash-v1.5.0.apk` | **v1.5.0** | `6.2 MB` | Android 8.0+ semua merk (multi-level LED aktif di Android 13+) | [**Download APK**](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest/download/AceFlash-v1.5.0.apk) |
+| `AceFlash-v1.5.5.apk` | **v1.5.5** | `6.3 MB` | Android 8.0+ on any brand (multi-level LED brightness on Android 13+) | [**Download APK**](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest/download/AceFlash-v1.5.5.apk) |
 
-1. Klik tombol **[DOWNLOAD APK v1.5.0](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest/download/AceFlash-v1.5.0.apk)** di atas (atau melalui menu [Releases](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest)).
-2. Buka file `AceFlash-v1.5.0.apk` di HP Android dan izinkan pemasangan dari sumber tidak dikenal jika diminta.
-3. Jalankan **AceFlash**, izinkan akses Bluetooth (dan Mikrofon hanya jika ingin memakai pemicu tepuk tangan). Aplikasi tidak meminta izin internet sama sekali.
+1. Click **[DOWNLOAD APK v1.5.5](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest/download/AceFlash-v1.5.5.apk)** above (or visit [Releases](https://github.com/be-yourself-never-surrender/AceFlash/releases/latest)).
+2. Open `AceFlash-v1.5.5.apk` on your Android phone and allow installing from unknown sources if prompted.
+3. Launch **AceFlash** and grant Bluetooth permission (Microphone permission is only requested if you enable Clap / Voice trigger). The app requests **zero internet permissions**.
 
 ---
 
-## Fitur Utama
+## Key Features
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>Sinkronisasi Tombol Fisik Kamera</h3>
-      Tekan tombol shutter langsung di <strong>Insta360 Ace Pro 2</strong>, dan LED HP otomatis berkilat tajam (default <code>240 ms</code>) lalu padam tepat setelah eksposur selesai, tanpa menahan lampu menyala selama kamera menyimpan file foto.
+      <h3>Physical Camera Shutter Sync</h3>
+      Press the physical shutter button directly on your <strong>Insta360 Ace Pro 2</strong> and your phone LED fires a crisp timed flash blip (default <code>240 ms</code>), turning off automatically once exposure finishes instead of staying lit while saving 37MP photos.
     </td>
     <td width="50%" valign="top">
-      <h3>3 Mode Operasi Studio</h3>
-      <strong>Foto</strong> untuk kilat blip singkat yang tajam, <strong>Video</strong> untuk lampu fill-light otomatis mengikuti tombol Rekam/Stop kamera, dan <strong>Otomatis</strong> untuk membedakan status Foto vs Video secara real-time.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Menu Template Kondisi (Baru di v1.5)</h3>
-      Simpan kombinasi setelan aktif (gaya kilat, durasi blip, urutan sync, jeda <code>ms</code>, kecerahan, softbox layar, protokol BLE) ke dalam template pribadi (<code>Malam</code>, <code>Indoor</code>, <code>Outdoor</code>, <code>Video</code>, <code>Kreatif</code>) plus 4 preset bawaan siap pakai dalam 1 ketuk.
-    </td>
-    <td width="50%" valign="top">
-      <h3>Simpan Permanen &amp; Reset Default (Baru di v1.5)</h3>
-      Kalibrasi <code>Shutter Dulu / Flash Dulu</code>, jeda <code>ms</code>, durasi, kekuatan cahaya, dan protokol BLE tersimpan permanen tanpa berubah saat berpindah menu. Tombol <strong>Reset Default</strong> mengembalikan setelan aktif dengan aman tanpa menghapus template buatanmu.
+      <h3>3 Studio Operating Modes</h3>
+      <strong>Photo</strong> for sharp flash blips, <strong>Video</strong> for continuous fill-light that toggles automatically with camera Record/Stop, and <strong>Auto</strong> to distinguish Photo vs. Video states directly from camera telemetry.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>Kontrol Optik &amp; Softbox Layar</h3>
-      Vernier ruler presisi (<code>30 ms</code> sampai <code>1200 ms</code>), 10-Cell Xenon Power Matrix (<code>10%</code> sampai <code>100%</code> di Android 13+, fallback On/Off otomatis di HP lain), dan <strong>Layar Bantu</strong> (<code>Putih 5600K</code> / <code>Hangat 3200K</code>) yang menyala serempak bersama LED.
+      <h3>Condition Templates</h3>
+      Save your exact flash configuration (style, blip duration, sync order, offset, power, softbox bounce, BLE protocol) into named templates (<code>Night</code>, <code>Indoor</code>, <code>Outdoor</code>, <code>Video</code>, <code>Creative</code>) with 1-tap recall, plus 4 curated built-in presets.
     </td>
     <td width="50%" valign="top">
-      <h3>Pemicu Hands-Free &amp; OLED Standby</h3>
-      Mendukung pemicu tombol Volume HP, remote shutter Bluetooth, sensor tepuk tangan/suara, dan auto interval. Dilengkapi <strong>Mode Standby OLED</strong> hemat baterai dengan Foreground Service agar koneksi BLE tetap hidup saat layar gelap.
+      <h3>Persistent Calibration &amp; Safe Reset</h3>
+      <code>Shutter First / Flash First</code>, millisecond sync offset, blip duration, output power, and BLE wire protocol persist permanently across tabs and restarts. <strong>Reset Default</strong> restores factory flash parameters without deleting your saved templates.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Precision Light &amp; Screen Softbox</h3>
+      Calibrated Vernier duration slider (<code>30 ms</code> to <code>1200 ms</code>), 10-Cell Xenon Power Matrix (<code>10%</code> to <code>100%</code> on Android 13+, automatic On/Off fallback on older phones), and <strong>Screen Softbox</strong> (<code>5600K White</code> / <code>3200K Warm</code>) synced with the LED.
+    </td>
+    <td width="50%" valign="top">
+      <h3>English Default + In-App Language Switcher</h3>
+      Launches in <strong>English</strong> by default on any device, with instant switching between <strong>English</strong> and <strong>Bahasa Indonesia</strong> inside <em>Advanced Settings</em> without losing settings or templates. Includes OLED dark standby and Foreground Service persistence.
     </td>
   </tr>
 </table>
 
 ---
 
-## 6 Gaya Kilat Studio
+## 6 Studio Flash Styles
 
 <div align="center">
 
-| <img src="app/src/main/res/drawable-nodpi/img_hero_snap.webp" width="240" alt="Kilat Cepat" /> | <img src="app/src/main/res/drawable-nodpi/img_hero_ttl.webp" width="240" alt="Double TTL" /> | <img src="app/src/main/res/drawable-nodpi/img_hero_redeye.webp" width="240" alt="Anti Red-Eye" /> |
+| <img src="app/src/main/res/drawable-nodpi/img_hero_snap.webp" width="240" alt="Quick Snap" /> | <img src="app/src/main/res/drawable-nodpi/img_hero_ttl.webp" width="240" alt="Double TTL" /> | <img src="app/src/main/res/drawable-nodpi/img_hero_redeye.webp" width="240" alt="Anti Red-Eye" /> |
 | :---: | :---: | :---: |
-| **Kilat Cepat** (`240 ms`)<br /><sub>1x kilat tajam, pas untuk street &amp; harian</sub> | **Double TTL** (`260 ms`)<br /><sub>Pre-flash metering + kilat utama penuh</sub> | **Anti Red-Eye** (`280 ms`)<br /><sub>3x pre-blip lembut anti mata merah</sub> |
-| <img src="app/src/main/res/drawable-nodpi/img_hero_strobe.webp" width="240" alt="Strobe FX" /> | <img src="app/src/main/res/drawable-nodpi/img_hero_fade.webp" width="240" alt="Redup Halus" /> | <img src="app/src/main/res/drawable-nodpi/img_hero_night.webp" width="240" alt="Malam dan HDR" /> |
-| **Strobe FX** (`120 ms`)<br /><sub>Kilat beruntun kreatif &amp; long exposure</sub> | **Redup Halus** (`360 ms`)<br /><sub>Kilat lembut dengan decay bertahap</sub> | **Malam &amp; HDR** (`700 ms`)<br /><sub>Cahaya stabil lebih lama untuk low-light</sub> |
+| **Quick Snap** (`240 ms`)<br /><sub>Crisp single flash blip for street &amp; everyday shots</sub> | **Double TTL** (`260 ms`)<br /><sub>Metering pre-flash followed by full main flash</sub> | **Anti Red-Eye** (`280 ms`)<br /><sub>3x gentle pre-blips before main exposure</sub> |
+| <img src="app/src/main/res/drawable-nodpi/img_hero_strobe.webp" width="240" alt="Strobe FX" /> | <img src="app/src/main/res/drawable-nodpi/img_hero_fade.webp" width="240" alt="Soft Fade" /> | <img src="app/src/main/res/drawable-nodpi/img_hero_night.webp" width="240" alt="Night and HDR" /> |
+| **Strobe FX** (`120 ms`)<br /><sub>Multi-burst pulses for creative long exposures</sub> | **Soft Fade** (`360 ms`)<br /><sub>Smooth step-down decay for portrait comfort</sub> | **Night &amp; HDR** (`700 ms`)<br /><sub>Extended steady hold for low-light &amp; HDR frames</sub> |
 
 </div>
 
 ---
 
-## Cara Menghubungkan ke Ace Pro 2
+## Connecting to Ace Pro 2
 
-### Jalur Utama: Direct Control (`BE80`)
-1. Nyalakan **Insta360 Ace Pro 2** di layar kamera biasa dan aktifkan Bluetooth di HP.
-2. Buka **AceFlash**, masuk ke tab **Kamera**, lalu ketuk **Cari Ace Pro 2**.
-3. Pilih kamera yang muncul. Jika muncul dialog konfirmasi di layar Ace Pro 2, ketuk **Accept**.
-4. Selesai. Tekan tombol shutter fisik di Ace Pro 2 atau tombol **Jepret + Flash** di HP untuk mulai memotret.
+### Primary Path: Direct BLE Control (`BE80`)
+1. Power on your **Insta360 Ace Pro 2** on its normal camera screen and turn on Bluetooth on your Android phone.
+2. Open **AceFlash**, switch to the **Camera** tab, and tap **Scan Ace Pro 2**.
+3. Tap your camera in the nearby list. If a pairing prompt appears on the Ace Pro 2 screen, tap **Accept**.
+4. Done. Press the physical shutter on your Ace Pro 2 or tap **Shutter + Flash** in AceFlash.
 
-### Jalur Alternatif: Mode Remote GPS (`CE80` + `D0FF`)
-Gunakan jalur ini jika kamera tidak muncul saat pemindaian langsung:
-1. Di tab **Kamera** pada AceFlash, aktifkan **Mode Remote GPS**.
-2. Di layar Ace Pro 2: geser ke bawah -> **Bluetooth Remote** -> pilih **Insta360 GPS Remote**.
+### Fallback Path: GPS Remote Mode (`CE80` + `D0FF`)
+Use this universal fallback if direct scan does not list your camera:
+1. In the **Camera** tab, tap **Enable GPS Remote Mode**.
+2. On Ace Pro 2: swipe down -> **Bluetooth Remote** -> select **Insta360 GPS Remote**.
 
 ---
 
-## Sinkronisasi BLE Real-Time
+## Real-Time BLE Sync Timing
 
-Kalibrasi bawaan AceFlash (`Shutter Dulu +50 ms`, `Blip 240 ms`) disetel berdasarkan timing aktual sinyal BLE shutter Ace Pro 2:
+AceFlash defaults (`Shutter First +50 ms`, `Blip 240 ms`) are tuned against real hardware shutter timing measured on the Insta360 Ace Pro 2:
 
-| Waktu | Perangkat | Peristiwa |
+| Timestamp | Direction | Event |
 | :--- | :--- | :--- |
-| `T = 0 ms` | Insta360 Ace Pro 2 -> AceFlash | Tombol shutter fisik ditekan, sinyal BLE `BE80` diterima HP |
-| `T = +50 ms` | AceFlash -> Hardware LED | LED HP (+ Layar Softbox bila aktif) menyala di tingkat `10% - 100%` |
-| `T = +100 ms` | Insta360 Ace Pro 2 | Sensor kamera membuka eksposur foto saat LED sudah terang penuh |
-| `T = +200 ms` | Insta360 Ace Pro 2 | Eksposur selesai, kamera mulai menyimpan hasil foto ke kartu memori |
-| `T = +290 ms` | AceFlash -> Hardware LED | Durasi `240 ms` tuntas, LED langsung padam otomatis |
+| `T = 0 ms` | Insta360 Ace Pro 2 -> AceFlash | Physical shutter pressed; BLE `BE80` capture notification arrives on phone |
+| `T = +50 ms` | AceFlash -> Phone LED | Hardware LED (+ Screen Softbox if enabled) ignites at `10% - 100%` |
+| `T = +100 ms` | Insta360 Ace Pro 2 | Camera shutter opens and exposes the frame at peak LED output |
+| `T = +200 ms` | Insta360 Ace Pro 2 | Frame exposure completes; camera begins saving image to microSD |
+| `T = +290 ms` | AceFlash -> Phone LED | `240 ms` blip completes; LED shuts off cleanly without staying lit |
 
 ```text
-Ace Pro 2 : [Shutter Ditekan] ----(100ms)---- [Eksposur Frame 100ms] ---- [Simpan File]
-AceFlash  : [BLE RX 0ms] --(+50ms)-- [========== LED ON 240ms ==========] [LED OFF]
+Ace Pro 2 : [Shutter Pressed] ----(100ms)---- [Frame Exposure 100ms] ---- [Save File]
+AceFlash  : [BLE RX 0ms] --(+50ms)-- [========= LED ON 240ms =========] [LED OFF]
 ```
 
 <details>
-<summary><strong>Detail Teknis Protokol BLE &amp; Struktur Proyek</strong></summary>
+<summary><strong>BLE Protocol Architecture &amp; Project Structure</strong></summary>
 
 <br />
 
-- **Direct Control (`BE80`)**: Mendukung 3 wire format (`Header16`, `Net/X5` dengan sync/keepalive, dan `Go2/FF` + CRC16/Modbus), otorisasi `0x27` / `0x56`, serta polling status `0x0F` cepat (`200 ms`) dengan korelasi sequence dan penanganan proto3 empty-payload (`IDLE`).
-- **GPS Remote Server (`CE80` + `D0FF`)**: GATT Peripheral Server bawaan Android untuk emulasi `Insta360 GPS Remote` tanpa dependensi cloud.
-- **Diagnostik**: Tersedia **BLE Packet Inspector** di *Pengaturan Lanjutan* untuk memantau log TX/RX hex dan menguji perintah kamera secara langsung.
+- **Direct BLE Control (`BE80`)**: Supports 3 Insta360 wire formats (`Header16`, `Net/X5` with sync/keepalive, and `Go2/FF` with CRC16/Modbus), authorization handshake (`0x27` / `0x56`), and `200 ms` fast capture-status polling (`0x0F`) with sequence correlation and proto3 empty-payload `IDLE` decoding.
+- **GPS Remote Peripheral (`CE80` + `D0FF`)**: Native Android BLE GATT Server emulating `Insta360 GPS Remote` completely offline.
+- **Built-in Diagnostics**: Includes a live **BLE Packet Inspector** inside *Advanced Settings* for TX/RX hex inspection and direct command testing.
 
 ```text
 app/src/main/java/com/aceflash/app/
-|-- MainActivity.kt               # UI Deck, Tab Template, Kamera, Pengaturan Lanjutan, Modal Obsidian
+|-- AceFlashApp.kt                # App lifecycle & default English locale bootstrap
+|-- MainActivity.kt               # Flash Deck, Templates, Camera Beacon, Advanced Settings & Modals
 |-- ble/
-|   |-- Insta360Protocol.kt       # Codec paket BLE BE80 & CE80 (Header16, Net/X5, Go2/FF)
-|   |-- Insta360BleClient.kt      # BLE Central client, scan, auth, & fast status polling
+|   |-- Insta360Protocol.kt       # BE80 & CE80 packet codecs (Header16, Net/X5, Go2/FF)
+|   |-- Insta360BleClient.kt      # BLE Central scanner, auth, and fast status poller
 |   |-- Insta360RemoteServer.kt   # BLE Peripheral GATT server (GPS Remote fallback)
-|   `-- BlePacketLog.kt           # Ring buffer log diagnostik TX/RX
+|   `-- BlePacketLog.kt           # Thread-safe TX/RX diagnostic ring buffer
 |-- flash/
-|   |-- FlashModels.kt            # 6 gaya kilat, mode operasi, sync order, & deskripsi timeline
-|   `-- FlashController.kt        # Kontrol LED CameraManager (multi-level Android 13+) & timing engine
+|   |-- FlashModels.kt            # Flash styles, operating modes, sync order, AppLanguage
+|   `-- FlashController.kt        # CameraManager LED controller (Android 13+ multi-level) & timing engine
 |-- service/
-|   |-- AceFlashCoordinator.kt    # Orkestrator state, persistensi SharedPreferences, & manajemen template
-|   |-- FlashTemplateStore.kt     # Penyimpanan JSON template pribadi & 4 preset bawaan
-|   `-- FlashAutomationService.kt # Foreground service agar BLE & trigger tetap aktif saat layar redup
+|   |-- AceFlashCoordinator.kt    # Central state orchestrator, SharedPreferences persistence, templates
+|   |-- FlashTemplateStore.kt     # JSON storage for custom templates + 4 localized built-in presets
+|   `-- FlashAutomationService.kt # Foreground service keeping BLE & triggers active while dimmed
 |-- trigger/
-|   `-- ClapVoiceTrigger.kt       # Detektor transient spike 16 kHz untuk pemicu tepuk tangan/suara
+|   `-- ClapVoiceTrigger.kt       # 16 kHz PCM transient spike detector for clap/voice triggering
 `-- ui/
     |-- OpticalVernierSliderView.kt
     |-- PowerMatrixBarView.kt
@@ -175,9 +176,9 @@ app/src/main/java/com/aceflash/app/
 
 ---
 
-## Build dari Source
+## Build from Source
 
-Prasyarat: **JDK 17**, **Android SDK 35**, dan **Gradle 8.9**.
+Requirements: **JDK 17**, **Android SDK 35**, and **Gradle 8.9**.
 
 ```powershell
 git clone https://github.com/be-yourself-never-surrender/AceFlash.git
@@ -185,23 +186,21 @@ cd AceFlash
 gradle testDebugUnitTest assembleDebug
 ```
 
-Hasil build berada di `app/build/outputs/apk/debug/app-debug.apk`.
+The compiled debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
 <details>
-<summary><strong>Catatan Rilis v1.5.0</strong></summary>
+<summary><strong>Release Notes (v1.5.5)</strong></summary>
 
 <br />
 
-- Menambahkan **Tab Template** untuk menyimpan, menerapkan dalam 1 ketuk, dan menghapus template setelan berdasarkan kondisi pemotretan, lengkap dengan 4 template bawaan.
-- Menambahkan tombol **Simpan Setelan** dan **Reset Default** dengan dialog konfirmasi kustom bertema Obsidian.
-- Memperbaiki persistensi kalibrasi (`Shutter Dulu / Flash Dulu`, jeda `ms`, durasi blip, kecerahan, dan protokol BLE) agar tidak kembali ke default saat berpindah menu atau mengganti gaya kilat.
-- Memastikan seluruh 6 gaya kilat dan mode pemicu tombol fisik kamera mematuhi `syncOrder` dan `syncOffsetMs`.
-- Menambahkan unit test untuk template kondisi dan timeline kalibrasi (`15/15` test lulus).
+- **English Default + In-App Language Switcher**: App now launches in English by default across all devices, with a 1-tap `English / Indonesia` selector in *Advanced Settings* that preserves active screen state, settings, and templates.
+- **Cleaner Camera Tab**: Replaced the mismatched studio camera photo with a machined BLE Optical Sync Beacon indicator (`BLE DIRECT · BE80` / `GPS REMOTE · CE80`).
+- **Condition Templates & Persistent Calibration**: Includes the full v1.5 template library, permanent save/reset controls, and verified `16/16` unit test suite.
 
 </details>
 
 ---
 
 <div align="center">
-  <sub>Dibuat untuk pengguna <strong>Insta360 Ace Pro 2</strong> &middot; 100% Offline &middot; Tanpa iklan &middot; Tanpa pelacakan</sub>
+  <sub>Built for <strong>Insta360 Ace Pro 2</strong> &middot; 100% Offline &middot; No Ads &middot; No Tracking</sub>
 </div>

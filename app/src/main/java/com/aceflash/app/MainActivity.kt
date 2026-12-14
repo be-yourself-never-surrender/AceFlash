@@ -39,6 +39,7 @@ import com.aceflash.app.ble.ScannedCamera
 import com.aceflash.app.databinding.ActivityMainBinding
 import com.aceflash.app.databinding.ItemBleDeviceBinding
 import com.aceflash.app.databinding.ItemTemplateCardBinding
+import com.aceflash.app.flash.AppLanguage
 import com.aceflash.app.flash.CameraOperatingMode
 import com.aceflash.app.flash.FlashType
 import com.aceflash.app.flash.ScreenBounceMode
@@ -53,12 +54,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var coordinator: AceFlashCoordinator
 
-    private var activeTab = 0 // 0 = Flash, 1 = Template, 2 = Kamera
+    private var activeTab = 0 // 0 = Flash, 1 = Templates, 2 = Camera
     private var isAdvancedOpen = false
     private var isStandbyMode = false
     private var isSaveTemplateModalOpen = false
     private var isResetModalOpen = false
-    private var selectedModalTag = "Malam"
+    private var selectedModalTag = "Night"
     private var suppressUiCallbacks = false
     private var lastHeroResId = 0
     private var pendingActionAfterBlePerm: (() -> Unit)? = null
@@ -72,7 +73,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             Toast.makeText(
                 this,
-                "Izin Bluetooth diperlukan agar bisa tersambung ke Ace Pro 2.",
+                getString(R.string.toast_ble_perm),
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -90,7 +91,7 @@ class MainActivity : AppCompatActivity() {
             binding.swClapTrigger.isChecked = false
             Toast.makeText(
                 this,
-                "Izin Mikrofon diperlukan untuk pemicu tepuk tangan.",
+                getString(R.string.toast_mic_perm),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -118,8 +119,24 @@ class MainActivity : AppCompatActivity() {
         setupCameraTabControls()
         setupAdvancedControls()
         observeState()
+
+        if (savedInstanceState != null) {
+            activeTab = savedInstanceState.getInt("state_active_tab", 0)
+            isAdvancedOpen = savedInstanceState.getBoolean("state_adv_open", false)
+            selectBottomTab(activeTab)
+            if (isAdvancedOpen) {
+                binding.panelAdvanced.visibility = View.VISIBLE
+            }
+        }
+
         syncControlsFromSettings()
         renderTemplateLists()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("state_active_tab", activeTab)
+        outState.putBoolean("state_adv_open", isAdvancedOpen)
     }
 
     private fun setupEdgeToEdgeInsets() {
@@ -138,6 +155,12 @@ class MainActivity : AppCompatActivity() {
                 baseHeaderBottom
             )
             binding.templateContentRoot.setPadding(
+                0,
+                sys.top + dp(78),
+                0,
+                dp(28)
+            )
+            binding.cameraContentRoot.setPadding(
                 0,
                 sys.top + dp(78),
                 0,
@@ -619,11 +642,11 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        binding.tagMalam.setOnClickListener { hapticClick(it); selectModalTag("Malam") }
-        binding.tagIndoor.setOnClickListener { hapticClick(it); selectModalTag("Indoor") }
-        binding.tagOutdoor.setOnClickListener { hapticClick(it); selectModalTag("Outdoor") }
-        binding.tagVideo.setOnClickListener { hapticClick(it); selectModalTag("Video") }
-        binding.tagKreatif.setOnClickListener { hapticClick(it); selectModalTag("Kreatif") }
+        binding.tagMalam.setOnClickListener { hapticClick(it); selectModalTag(getString(R.string.tag_night)) }
+        binding.tagIndoor.setOnClickListener { hapticClick(it); selectModalTag(getString(R.string.tag_indoor)) }
+        binding.tagOutdoor.setOnClickListener { hapticClick(it); selectModalTag(getString(R.string.tag_outdoor)) }
+        binding.tagVideo.setOnClickListener { hapticClick(it); selectModalTag(getString(R.string.tag_video)) }
+        binding.tagKreatif.setOnClickListener { hapticClick(it); selectModalTag(getString(R.string.tag_creative)) }
 
         // Confirm Reset Modal
         binding.modalConfirmReset.setOnClickListener { closeResetModal() }
@@ -644,14 +667,14 @@ class MainActivity : AppCompatActivity() {
     private fun openSaveTemplateModal() {
         val s = coordinator.settings.value
         selectedModalTag = when {
-            s.cameraMode == CameraOperatingMode.VIDEO_FILL -> "Video"
-            s.flashType == FlashType.STROBE_MULTI -> "Kreatif"
-            s.flashType == FlashType.SOFT_FADE -> "Indoor"
-            else -> "Malam"
+            s.cameraMode == CameraOperatingMode.VIDEO_FILL -> getString(R.string.tag_video)
+            s.flashType == FlashType.STROBE_MULTI -> getString(R.string.tag_creative)
+            s.flashType == FlashType.SOFT_FADE -> getString(R.string.tag_indoor)
+            else -> getString(R.string.tag_night)
         }
         updateModalTagUi()
         binding.tvModalTplPreview.text =
-            FlashTemplate.fromSettings("Preview", selectedModalTag, s).summarySpec()
+            FlashTemplate.fromSettings("Preview", selectedModalTag, s).summarySpec(coordinator.isIndonesian())
         binding.etTemplateName.setText("")
         isSaveTemplateModalOpen = true
         binding.modalSaveTemplate.visibility = View.VISIBLE
@@ -670,7 +693,7 @@ class MainActivity : AppCompatActivity() {
         val rawName = binding.etTemplateName.text?.toString()?.trim().orEmpty()
         if (rawName.isEmpty()) {
             hapticTick(binding.etTemplateName)
-            Toast.makeText(this, "Isi nama template dulu ya", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_enter_tpl_name), Toast.LENGTH_SHORT).show()
             return
         }
         coordinator.saveAsNewTemplate(rawName, selectedModalTag)
@@ -686,11 +709,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateModalTagUi() {
         val pairs = listOf(
-            "Malam" to binding.tagMalam,
-            "Indoor" to binding.tagIndoor,
-            "Outdoor" to binding.tagOutdoor,
-            "Video" to binding.tagVideo,
-            "Kreatif" to binding.tagKreatif
+            getString(R.string.tag_night) to binding.tagMalam,
+            getString(R.string.tag_indoor) to binding.tagIndoor,
+            getString(R.string.tag_outdoor) to binding.tagOutdoor,
+            getString(R.string.tag_video) to binding.tagVideo,
+            getString(R.string.tag_creative) to binding.tagKreatif
         )
         pairs.forEach { (label, tv) ->
             val active = label == selectedModalTag
@@ -793,6 +816,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupAdvancedControls() {
+        binding.segLangEn.setOnClickListener {
+            hapticClick(it)
+            coordinator.setAppLanguage(AppLanguage.ENGLISH)
+            (application as AceFlashApp).applySavedLocale(AppLanguage.ENGLISH)
+            refreshAllViews()
+        }
+        binding.segLangId.setOnClickListener {
+            hapticClick(it)
+            coordinator.setAppLanguage(AppLanguage.INDONESIAN)
+            (application as AceFlashApp).applySavedLocale(AppLanguage.INDONESIAN)
+            refreshAllViews()
+        }
+
         binding.segSyncShutterFirst.setOnClickListener {
             hapticClick(it)
             coordinator.updateSettings { s -> s.copy(syncOrder = SyncOrder.SHUTTER_FIRST) }
@@ -895,7 +931,7 @@ class MainActivity : AppCompatActivity() {
             hapticClick(it)
             val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             cm.setPrimaryClip(ClipData.newPlainText("AceFlash Log", coordinator.packetLog.formatAll()))
-            Toast.makeText(this, "Log berhasil disalin", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_log_copied), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -970,18 +1006,19 @@ class MainActivity : AppCompatActivity() {
         }
 
         // 3. Hero Title, Subtitle, & Shutter Spec Caption
+        val isId = coordinator.isIndonesian()
         binding.tvHeroTitle.text = if (isVideoOnly) {
-            "Lampu Video · ${s.videoStrengthPercent}%"
+            getString(R.string.hero_title_video_fmt, s.videoStrengthPercent)
         } else {
-            "${s.flashType.title} · ${s.blipDurationMs} ms"
+            getString(R.string.hero_title_photo_fmt, s.flashType.localizedTitle(isId), s.blipDurationMs)
         }
         binding.tvHeroSubtitle.text = if (!s.reactiveKeyFlashEnabled) {
-            "Mode tombol kamera sedang nonaktif"
+            getString(R.string.hero_subtitle_reactive_off)
         } else {
-            s.cameraMode.hint
+            s.cameraMode.localizedHint(isId)
         }
         binding.tvShutterSpecCaption.text = if (isVideoOnly) {
-            "Fill Video · $activePower%"
+            getString(R.string.shutter_spec_video_fmt, activePower)
         } else {
             val frac = when {
                 activePower >= 100 -> "1/1"
@@ -1024,12 +1061,14 @@ class MainActivity : AppCompatActivity() {
 
         // 6. Duration Vernier Readout + Quick Detents
         binding.tvBlipNum.text = s.blipDurationMs.toString()
-        binding.tvBlipHint.text = when {
-            s.blipDurationMs <= 140L -> "· Kilat cepat"
-            s.blipDurationMs <= 300L -> "· Sync ideal"
-            s.blipDurationMs <= 600L -> "· Eksposur lembut"
-            else -> "· Malam & HDR"
-        }
+        binding.tvBlipHint.text = getString(
+            when {
+                s.blipDurationMs <= 140L -> R.string.hint_dur_fast
+                s.blipDurationMs <= 300L -> R.string.hint_dur_ideal
+                s.blipDurationMs <= 600L -> R.string.hint_dur_soft
+                else -> R.string.hint_dur_night
+            }
+        )
         updateQuickStop(binding.quickDur120, binding.tvQuick120, binding.barQuick120, s.blipDurationMs == 120L)
         updateQuickStop(binding.quickDur240, binding.tvQuick240, binding.barQuick240, s.blipDurationMs == 240L)
         updateQuickStop(binding.quickDur500, binding.tvQuick500, binding.barQuick500, s.blipDurationMs == 500L)
@@ -1038,29 +1077,33 @@ class MainActivity : AppCompatActivity() {
         binding.tvStrobeGapVal.text = "${s.strobeGapMs} ms"
 
         // 7. 10-Cell Xenon Power Matrix Readout
-        binding.tvLightPowerLabel.text = if (isVideoOnly) "Kecerahan Video" else "Kekuatan Flash"
+        binding.tvLightPowerLabel.text = getString(
+            if (isVideoOnly) R.string.label_video_brightness else R.string.label_flash_power
+        )
         val multiLevel = fs.supportsVariableStrength
         binding.powerMatrixBar.lockedFullOnOff = !multiLevel
         binding.tvOnOffHardwareNote.visibility = if (!multiLevel && fs.available) View.VISIBLE else View.GONE
         binding.tvLightPowerVal.text = if (multiLevel) "$activePower%" else "ON/OFF"
-        binding.tvLightPowerStop.text = if (!multiLevel) {
-            "· Tetap 100%"
-        } else if (isVideoOnly) {
-            when {
-                activePower >= 90 -> "· Terang Maks"
-                activePower >= 60 -> "· Fill Seimbang"
-                activePower >= 30 -> "· Fill Lembut"
-                else -> "· Aksen Halus"
+        binding.tvLightPowerStop.text = getString(
+            if (!multiLevel) {
+                R.string.power_fixed_100
+            } else if (isVideoOnly) {
+                when {
+                    activePower >= 90 -> R.string.power_vid_max
+                    activePower >= 60 -> R.string.power_vid_balanced
+                    activePower >= 30 -> R.string.power_vid_soft
+                    else -> R.string.power_vid_subtle
+                }
+            } else {
+                when {
+                    activePower >= 100 -> R.string.power_photo_full
+                    activePower >= 80 -> R.string.power_photo_strong
+                    activePower >= 50 -> R.string.power_photo_balanced
+                    activePower >= 30 -> R.string.power_photo_fill
+                    else -> R.string.power_photo_soft
+                }
             }
-        } else {
-            when {
-                activePower >= 100 -> "· 1/1 Penuh"
-                activePower >= 80 -> "· 3/4 Kuat"
-                activePower >= 50 -> "· 1/2 Seimbang"
-                activePower >= 30 -> "· 1/4 Fill"
-                else -> "· 1/8 Lembut"
-            }
-        }
+        )
 
         // 8. Softbox Swatches
         updateSwatchTile(binding.swatchBounceOff, binding.tvSwatchOff, s.screenBounceMode == ScreenBounceMode.OFF)
@@ -1068,27 +1111,34 @@ class MainActivity : AppCompatActivity() {
         updateSwatchTile(binding.swatchBounceWarm, binding.tvSwatchWarm, s.screenBounceMode == ScreenBounceMode.WARM)
 
         // 9. Triggers
-        binding.tvAudioThreshold.text = "Sensitivitas: ${s.clapSensitivity}%"
-        binding.tvIntervalSec.text = "Jeda antar foto: ${s.intervalSec} dtk"
+        binding.tvAudioThreshold.text = getString(R.string.audio_sens_fmt, s.clapSensitivity)
+        binding.tvIntervalSec.text = getString(R.string.interval_gap_fmt, s.intervalSec)
         binding.tvIntervalSub.text = if (s.intervalEnabled) {
-            "Aktif · jepret otomatis tiap ${s.intervalSec} detik"
+            getString(R.string.trig_interval_sub_active_fmt, s.intervalSec)
         } else {
-            "Jepret berulang tiap beberapa detik"
+            getString(R.string.trig_interval_sub_idle)
         }
         binding.layoutAudioMeter.visibility = if (s.clapTriggerEnabled) View.VISIBLE else View.GONE
         binding.layoutIntervalConfig.visibility = if (s.intervalEnabled) View.VISIBLE else View.GONE
 
-        // 10. Advanced Sync Calibration
+        // 10. Advanced Language & Sync Calibration
+        updateHardwareRail2(
+            binding.segLangEn,
+            binding.segLangId,
+            if (s.appLanguage == AppLanguage.ENGLISH) 0 else 1
+        )
         updateHardwareRail2(
             binding.segSyncShutterFirst,
             binding.segSyncFlashFirst,
             if (s.syncOrder == SyncOrder.SHUTTER_FIRST) 0 else 1
         )
-        binding.tvSyncOffsetLabel.text = if (s.syncOrder == SyncOrder.SHUTTER_FIRST) {
-            "Jeda Setelah Shutter"
-        } else {
-            "Nyala Sebelum Shutter"
-        }
+        binding.tvSyncOffsetLabel.text = getString(
+            if (s.syncOrder == SyncOrder.SHUTTER_FIRST) {
+                R.string.label_delay_after_shutter
+            } else {
+                R.string.label_prefire_before_shutter
+            }
+        )
         binding.tvSyncOffsetNum.text = s.syncOffsetMs.toString()
         binding.tvFlashTimeline.text = s.toFireConfig().describeTimeline()
 
@@ -1100,35 +1150,40 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateTemplateSnapshotUi() {
         val s = coordinator.settings.value
+        val isId = coordinator.isIndonesian()
         val activeId = coordinator.activeTemplateId.value
         val matched = coordinator.userTemplates.value.firstOrNull { it.id == activeId }
-            ?: coordinator.builtInTemplates.firstOrNull { it.id == activeId }
+            ?: coordinator.builtInTemplates().firstOrNull { it.id == activeId }
 
         if (matched != null) {
-            binding.tvTplActiveBadge.text = "TEMPLATE AKTIF · ${matched.conditionTag.uppercase()}"
+            binding.tvTplActiveBadge.text = getString(R.string.tpl_active_named_badge_fmt, matched.conditionTag.uppercase())
             binding.tvTplActiveBadge.setTextColor(getColor(R.color.accent_flash))
             binding.viewTplActiveTally.setBackgroundResource(R.drawable.bg_tally_lit)
             binding.tvTplActiveTitle.text = matched.name
         } else {
-            binding.tvTplActiveBadge.text = "SETELAN KUSTOM AKTIF"
+            binding.tvTplActiveBadge.text = getString(R.string.tpl_active_custom_badge)
             binding.tvTplActiveBadge.setTextColor(getColor(R.color.text_muted))
             binding.viewTplActiveTally.setBackgroundResource(R.drawable.bg_tally_idle)
             binding.tvTplActiveTitle.text = if (s.cameraMode == CameraOperatingMode.VIDEO_FILL) {
-                "Lampu Video · ${s.videoStrengthPercent}%"
+                getString(R.string.hero_title_video_fmt, s.videoStrengthPercent)
             } else {
-                "${s.flashType.title} · ${s.blipDurationMs} ms"
+                getString(R.string.hero_title_photo_fmt, s.flashType.localizedTitle(isId), s.blipDurationMs)
             }
         }
-        val preview = FlashTemplate.fromSettings("Aktif", "Kustom", s).summarySpec()
-        binding.tvTplActiveSpec.text = "$preview · Layar ${s.screenBounceMode.label}"
+        val preview = FlashTemplate.fromSettings("Active", "Custom", s).summarySpec(isId)
+        binding.tvTplActiveSpec.text = getString(
+            R.string.tpl_active_spec_fmt,
+            preview,
+            s.screenBounceMode.localizedLabel(isId)
+        )
     }
 
     private fun renderTemplateLists() {
         val activeId = coordinator.activeTemplateId.value
         val userList = coordinator.userTemplates.value
-        val builtInList = coordinator.builtInTemplates
+        val builtInList = coordinator.builtInTemplates()
 
-        binding.tvUserTplCount.text = "${userList.size} tersimpan"
+        binding.tvUserTplCount.text = getString(R.string.tpl_saved_count_fmt, userList.size)
         binding.tvUserTplEmpty.visibility = if (userList.isEmpty()) View.VISIBLE else View.GONE
 
         populateTemplateContainer(binding.listUserTemplates, userList, activeId)
@@ -1141,6 +1196,7 @@ class MainActivity : AppCompatActivity() {
         activeId: String?
     ) {
         container.removeAllViews()
+        val isId = coordinator.isIndonesian()
         val inflater = LayoutInflater.from(this)
         items.forEachIndexed { idx, tpl ->
             val card = ItemTemplateCardBinding.inflate(inflater, container, false)
@@ -1156,7 +1212,9 @@ class MainActivity : AppCompatActivity() {
             card.tvTemplateTag.setTextColor(
                 getColor(if (isActive) R.color.accent_flash else R.color.text_muted)
             )
-            card.tvTemplateState.text = if (isActive) "AKTIF" else "PAKAI"
+            card.tvTemplateState.text = getString(
+                if (isActive) R.string.tpl_state_active else R.string.tpl_state_apply
+            )
             card.tvTemplateState.setTextColor(
                 getColor(if (isActive) R.color.accent_flash else R.color.text_secondary)
             )
@@ -1164,7 +1222,7 @@ class MainActivity : AppCompatActivity() {
             card.tvTemplateName.setTextColor(
                 getColor(if (isActive) R.color.accent_flash else R.color.text_primary)
             )
-            card.tvTemplateSpec.text = tpl.summarySpec()
+            card.tvTemplateSpec.text = tpl.summarySpec(isId)
 
             if (!tpl.isBuiltIn) {
                 card.btnDeleteTemplate.visibility = View.VISIBLE
@@ -1313,11 +1371,11 @@ class MainActivity : AppCompatActivity() {
                         }
 
                         binding.tvTorchCapability.text = when {
-                            !fs.available -> "Hardware Flash HP: Tidak tersedia"
+                            !fs.available -> getString(R.string.hw_flash_unavailable)
                             fs.supportsVariableStrength ->
-                                "Hardware Flash HP: Multi-level aktif (1 sampai ${fs.maxStrengthLevel} tingkat terang · Android 13+)"
+                                getString(R.string.hw_flash_multilevel_fmt, fs.maxStrengthLevel)
                             else ->
-                                "Hardware Flash HP: Siap (On/Off standar)"
+                                getString(R.string.hw_flash_standard)
                         }
 
                         refreshAllViews()
@@ -1331,12 +1389,12 @@ class MainActivity : AppCompatActivity() {
                 launch {
                     coordinator.clapTrigger.liveLevelPercent.collect { lvl ->
                         binding.pbAudioLevel.progress = lvl
-                        binding.tvAudioLiveDb.text = "Level audio · $lvl%"
+                        binding.tvAudioLiveDb.text = getString(R.string.audio_level_fmt, lvl)
                     }
                 }
                 launch {
                     coordinator.packetLog.logs.collect { list ->
-                        binding.tvLogSummary.text = "${list.size} log"
+                        binding.tvLogSummary.text = getString(R.string.log_count_fmt, list.size)
                         binding.tvBleLog.text = coordinator.packetLog.formatAll()
                         binding.scrollBleLog.post {
                             binding.scrollBleLog.fullScroll(View.FOCUS_DOWN)
@@ -1384,31 +1442,55 @@ class MainActivity : AppCompatActivity() {
         }
         binding.btnDisconnectBle.visibility = if (isDirectConnected) View.VISIBLE else View.GONE
 
-        // Camera Showcase Visual Brightness
-        binding.ivAceProHero.alpha = if (isDirectConnected || isRemoteConnected) 1.0f else 0.78f
+        // Machined BLE Optical Sync Beacon visual state
+        val isAnyConnected = isDirectConnected || isRemoteConnected
+        binding.boxCamBeaconRing.setBackgroundResource(
+            if (isAnyConnected) R.drawable.bg_cam_badge_mint else R.drawable.bg_cam_badge_neutral
+        )
+        binding.ivCamBeaconIcon.imageTintList = ColorStateList.valueOf(
+            getColor(
+                when {
+                    isAnyConnected -> R.color.accent_ble
+                    isScanning || isConnecting -> R.color.accent_flash
+                    else -> R.color.text_secondary
+                }
+            )
+        )
+        binding.tvCamHeroProto.text = getString(
+            if (isRemoteConnected || rem.isRunning) R.string.cam_proto_remote else R.string.cam_proto_direct
+        )
+        binding.tvCamHeroProto.setTextColor(
+            getColor(
+                when {
+                    isAnyConnected -> R.color.accent_ble_bright
+                    isScanning || isConnecting -> R.color.accent_flash
+                    else -> R.color.text_muted
+                }
+            )
+        )
 
         // Camera Hero Text
-        val battStr = ble.batteryPercent?.let { " · Baterai $it%" } ?: ""
+        val battStr = ble.batteryPercent?.let { getString(R.string.cam_hero_batt_fmt, it) } ?: ""
         when {
             isDirectConnected -> {
                 binding.tvCamHeroTitle.text = ble.deviceName ?: "Insta360 Ace Pro 2"
-                binding.tvCamHeroDesc.text = "Terhubung otomatis$battStr"
+                binding.tvCamHeroDesc.text = getString(R.string.cam_hero_connected_desc_fmt, battStr)
             }
             isRemoteConnected -> {
-                binding.tvCamHeroTitle.text = "Ace Pro 2 · Remote GPS"
-                binding.tvCamHeroDesc.text = "Terhubung melalui jalur Bluetooth Remote GPS"
+                binding.tvCamHeroTitle.text = getString(R.string.header_remote_connected)
+                binding.tvCamHeroDesc.text = getString(R.string.cam_hero_remote_desc)
             }
             isScanning -> {
-                binding.tvCamHeroTitle.text = "Mencari Kamera..."
-                binding.tvCamHeroDesc.text = "Pastikan Ace Pro 2 menyala dan berada dekat perangkat ini."
+                binding.tvCamHeroTitle.text = getString(R.string.cam_hero_scanning_title)
+                binding.tvCamHeroDesc.text = getString(R.string.cam_hero_scanning_desc)
             }
             isConnecting -> {
-                binding.tvCamHeroTitle.text = "Menyambungkan..."
-                binding.tvCamHeroDesc.text = "Ketuk Accept apabila muncul konfirmasi di layar Ace Pro 2."
+                binding.tvCamHeroTitle.text = getString(R.string.cam_hero_connecting_title)
+                binding.tvCamHeroDesc.text = getString(R.string.cam_hero_connecting_desc)
             }
             else -> {
-                binding.tvCamHeroTitle.text = "Hubungkan Ace Pro 2"
-                binding.tvCamHeroDesc.text = "Nyalakan Ace Pro 2 di layar kamera biasa, lalu tekan Cari di bawah."
+                binding.tvCamHeroTitle.text = getString(R.string.cam_hero_idle_title)
+                binding.tvCamHeroDesc.text = getString(R.string.cam_hero_idle_desc)
             }
         }
 
@@ -1420,38 +1502,42 @@ class MainActivity : AppCompatActivity() {
             getColor(if (rem.isRunning) R.color.accent_ble else R.color.text_muted)
         )
         binding.tvRemoteServerInfo.text = when {
-            rem.lastError != null -> "Kendala: ${rem.lastError}"
-            isRemoteConnected -> "Terhubung ke Ace Pro 2 via Remote GPS"
-            rem.isAdvertising -> "Siap dipair. Pilih 'Insta360 GPS Remote' di layar Ace Pro 2."
-            rem.isRunning -> "Menyiapkan mode Remote GPS..."
-            else -> "Nonaktif"
+            rem.lastError != null -> getString(R.string.remote_error_fmt, rem.lastError)
+            isRemoteConnected -> getString(R.string.remote_connected)
+            rem.isAdvertising -> getString(R.string.remote_advertising)
+            rem.isRunning -> getString(R.string.remote_starting)
+            else -> getString(R.string.remote_inactive)
         }
 
         // Floating Header Subtitle
         val shortBatt = ble.batteryPercent?.let { " · $it%" } ?: ""
         when {
             isDirectConnected -> {
-                binding.tvConnectionStatus.text = "${ble.deviceName ?: "Ace Pro 2"} · Terhubung$shortBatt"
+                binding.tvConnectionStatus.text = getString(
+                    R.string.header_connected_fmt,
+                    ble.deviceName ?: "Ace Pro 2",
+                    shortBatt
+                )
                 binding.tvConnectionStatus.setTextColor(getColor(R.color.accent_ble_bright))
             }
             isRemoteConnected -> {
-                binding.tvConnectionStatus.text = "Ace Pro 2 · Remote GPS"
+                binding.tvConnectionStatus.text = getString(R.string.header_remote_connected)
                 binding.tvConnectionStatus.setTextColor(getColor(R.color.accent_ble_bright))
             }
             isConnecting -> {
-                binding.tvConnectionStatus.text = "Menyambungkan ke Ace Pro 2..."
+                binding.tvConnectionStatus.text = getString(R.string.header_connecting)
                 binding.tvConnectionStatus.setTextColor(getColor(R.color.accent_flash_bright))
             }
             isScanning -> {
-                binding.tvConnectionStatus.text = "Mencari kamera terdekat..."
+                binding.tvConnectionStatus.text = getString(R.string.header_scanning)
                 binding.tvConnectionStatus.setTextColor(getColor(R.color.accent_flash_bright))
             }
             rem.isRunning -> {
-                binding.tvConnectionStatus.text = "Remote GPS siap dipair dari kamera"
+                binding.tvConnectionStatus.text = getString(R.string.header_remote_ready)
                 binding.tvConnectionStatus.setTextColor(getColor(R.color.accent_flash_bright))
             }
             else -> {
-                binding.tvConnectionStatus.text = "Belum terhubung · Ketuk untuk konek"
+                binding.tvConnectionStatus.text = getString(R.string.header_not_connected)
                 binding.tvConnectionStatus.setTextColor(Color.parseColor("#BFFFFFFF"))
             }
         }
@@ -1470,30 +1556,30 @@ class MainActivity : AppCompatActivity() {
 
         when {
             fs.isOn -> {
-                binding.tvHeroStatusLine.text = "NYALA ${fs.currentPercent}% · $pct%"
+                binding.tvHeroStatusLine.text = getString(R.string.hero_status_firing_fmt, fs.currentPercent, pct)
                 binding.tvHeroStatusLine.setTextColor(getColor(R.color.accent_flash_bright))
                 binding.viewHeroStatusDot.backgroundTintList = ColorStateList.valueOf(getColor(R.color.accent_flash))
             }
             ble.captureKind == Insta360Protocol.CaptureKind.VIDEO_RECORDING -> {
                 val mm = ble.elapsedSec / 60
                 val ss = ble.elapsedSec % 60
-                binding.tvHeroStatusLine.text = String.format("REC %02d:%02d · %d%%", mm, ss, pct)
+                binding.tvHeroStatusLine.text = getString(R.string.hero_status_rec_fmt, mm, ss, pct)
                 binding.tvHeroStatusLine.setTextColor(Color.parseColor("#FF6B6B"))
                 binding.viewHeroStatusDot.backgroundTintList = ColorStateList.valueOf(getColor(R.color.accent_rec))
             }
             ble.captureKind == Insta360Protocol.CaptureKind.PHOTO_ACTIVE ||
                 ble.captureKind == Insta360Protocol.CaptureKind.SELF_TIMER -> {
-                binding.tvHeroStatusLine.text = "MEMOTRET · $pct%"
+                binding.tvHeroStatusLine.text = getString(R.string.hero_status_shooting_fmt, pct)
                 binding.tvHeroStatusLine.setTextColor(getColor(R.color.accent_flash_bright))
                 binding.viewHeroStatusDot.backgroundTintList = ColorStateList.valueOf(getColor(R.color.accent_flash))
             }
             isConnected -> {
-                binding.tvHeroStatusLine.text = "SIAP · $pct%"
+                binding.tvHeroStatusLine.text = getString(R.string.hero_status_ready_fmt, pct)
                 binding.tvHeroStatusLine.setTextColor(getColor(R.color.accent_ble_bright))
                 binding.viewHeroStatusDot.backgroundTintList = ColorStateList.valueOf(getColor(R.color.accent_ble))
             }
             else -> {
-                binding.tvHeroStatusLine.text = "OFFLINE · $pct%"
+                binding.tvHeroStatusLine.text = getString(R.string.hero_status_offline_fmt, pct)
                 binding.tvHeroStatusLine.setTextColor(Color.parseColor("#99FFFFFF"))
                 binding.viewHeroStatusDot.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#73FFFFFF"))
             }
@@ -1502,19 +1588,20 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateStandbyText() {
         val s = coordinator.settings.value
+        val isId = coordinator.isIndonesian()
         val ble = coordinator.bleClient.state.value
         val fs = coordinator.flashController.state.value
         binding.tvStandbyMode.text = if (s.cameraMode == CameraOperatingMode.VIDEO_FILL) {
-            "Lampu Video · ${s.videoStrengthPercent}%"
+            getString(R.string.hero_title_video_fmt, s.videoStrengthPercent)
         } else {
-            "${s.flashType.title} · ${s.blipDurationMs} ms"
+            getString(R.string.hero_title_photo_fmt, s.flashType.localizedTitle(isId), s.blipDurationMs)
         }
         val connected = ble.status == Insta360BleClient.ConnectionState.CONNECTED ||
             coordinator.remoteServer.state.value.connectedCameraAddress != null
         binding.tvStandbyCamera.text = if (connected) {
-            "${ble.deviceName ?: "Ace Pro 2"} · Siap otomatis"
+            getString(R.string.standby_ready_fmt, ble.deviceName ?: "Ace Pro 2")
         } else {
-            "Belum terhubung ke kamera"
+            getString(R.string.standby_not_connected)
         }
         val dotColor = when {
             fs.isOn -> getColor(R.color.accent_flash)
@@ -1528,7 +1615,7 @@ class MainActivity : AppCompatActivity() {
         val container = binding.listBleDevices
         container.removeAllViews()
         binding.tvScanEmpty.visibility = if (devices.isEmpty()) View.VISIBLE else View.GONE
-        binding.tvScanCount.text = if (devices.isEmpty()) "" else "${devices.size} ditemukan"
+        binding.tvScanCount.text = if (devices.isEmpty()) "" else getString(R.string.scan_count_fmt, devices.size)
 
         val ble = coordinator.bleClient.state.value
         val isDirectConnected = ble.status == Insta360BleClient.ConnectionState.CONNECTED
@@ -1537,12 +1624,14 @@ class MainActivity : AppCompatActivity() {
         devices.forEachIndexed { idx, cam ->
             val row = ItemBleDeviceBinding.inflate(inflater, container, false)
             row.tvDeviceName.text = cam.name
-            val signalText = when {
-                cam.rssi >= -60 -> "Sinyal sangat kuat"
-                cam.rssi >= -75 -> "Sinyal kuat"
-                cam.rssi >= -88 -> "Sinyal sedang"
-                else -> "Sinyal lemah"
-            }
+            val signalText = getString(
+                when {
+                    cam.rssi >= -60 -> R.string.signal_very_strong
+                    cam.rssi >= -75 -> R.string.signal_strong
+                    cam.rssi >= -88 -> R.string.signal_fair
+                    else -> R.string.signal_weak
+                }
+            )
             val bars = when {
                 cam.rssi >= -60 -> 4
                 cam.rssi >= -75 -> 3
@@ -1562,11 +1651,11 @@ class MainActivity : AppCompatActivity() {
 
             val isThisConnected = isDirectConnected && ble.deviceAddress == cam.address
             if (isThisConnected) {
-                row.tvDeviceTag.text = "Terhubung"
+                row.tvDeviceTag.text = getString(R.string.device_connected)
                 row.tvDeviceTag.background = null
                 row.tvDeviceTag.setTextColor(getColor(R.color.accent_ble))
             } else {
-                row.tvDeviceTag.text = "Sambungkan"
+                row.tvDeviceTag.text = getString(R.string.device_connect)
                 row.tvDeviceTag.setBackgroundResource(R.drawable.bg_hw_key)
                 row.tvDeviceTag.setTextColor(getColor(R.color.text_primary))
             }

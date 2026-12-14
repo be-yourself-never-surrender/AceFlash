@@ -139,24 +139,27 @@ class FlashAutomationService : Service() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
+        val isId = coordinator.isIndonesian()
         val statusText = when {
-            coordinator.bleClient.state.value.status == com.aceflash.app.ble.Insta360BleClient.ConnectionState.CONNECTED ->
-                "Terhubung ke ${coordinator.bleClient.state.value.deviceName ?: "Ace Pro 2"}"
+            coordinator.bleClient.state.value.status == com.aceflash.app.ble.Insta360BleClient.ConnectionState.CONNECTED -> {
+                val dev = coordinator.bleClient.state.value.deviceName ?: "Ace Pro 2"
+                if (isId) "Terhubung ke $dev" else "Connected to $dev"
+            }
             coordinator.remoteServer.state.value.connectedCameraAddress != null ->
-                "GPS Remote CE80 Terhubung ke Ace Pro 2"
+                if (isId) "GPS Remote CE80 Terhubung ke Ace Pro 2" else "GPS Remote CE80 Connected to Ace Pro 2"
             coordinator.remoteServer.state.value.isRunning ->
-                "GPS Remote CE80 Standby (Menunggu Pair)"
+                if (isId) "GPS Remote CE80 Standby (Menunggu Pair)" else "GPS Remote CE80 Standby (Waiting to Pair)"
             else ->
-                "AceFlash Standby (Siap Auto Flash)"
+                if (isId) "AceFlash Standby (Siap Auto Flash)" else "AceFlash Standby (Auto Flash Ready)"
         }
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_fg)
-            .setContentTitle("AceFlash Aktif")
+            .setContentTitle(if (isId) "AceFlash Aktif" else "AceFlash Active")
             .setContentText(statusText)
             .setOngoing(true)
             .setContentIntent(openIntent)
-            .addAction(0, "Jepret+Flash", fireIntent)
+            .addAction(0, if (isId) "Jepret+Flash" else "Shutter+Flash", fireIntent)
             .addAction(0, "Torch", torchIntent)
             .addAction(0, "Stop", stopIntent)
             .build()
@@ -169,7 +172,7 @@ class FlashAutomationService : Service() {
                 "AceFlash BLE Automation",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Menjaga koneksi Bluetooth Ace Pro 2 dan auto flash tetap aktif"
+                description = "Keeps Ace Pro 2 Bluetooth link and automated flash triggers active"
             }
             val nm = getSystemService(NotificationManager::class.java)
             nm.createNotificationChannel(channel)

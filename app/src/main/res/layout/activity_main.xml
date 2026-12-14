@@ -127,7 +127,7 @@
                                         android:ellipsize="end"
                                         android:letterSpacing="-0.025"
                                         android:maxLines="1"
-                                        android:text="Kilat Cepat · 240 ms"
+                                        android:text="Quick Snap · 240 ms"
                                         android:textColor="@color/white"
                                         android:textSize="22sp"
                                         android:textStyle="bold" />
@@ -139,7 +139,7 @@
                                         android:layout_marginTop="2dp"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Siap ikut tombol fisik Ace Pro 2"
+                                        android:text="@string/mode_hint_photo"
                                         android:textColor="#B8FFFFFF"
                                         android:textSize="12.5sp" />
                                 </LinearLayout>
@@ -183,7 +183,7 @@
                                     android:clickable="true"
                                     android:focusable="true"
                                     android:gravity="center"
-                                    android:text="Foto"
+                                    android:text="@string/mode_photo"
                                     android:textColor="@color/white"
                                     android:textSize="12.5sp"
                                     android:textStyle="bold" />
@@ -196,7 +196,7 @@
                                     android:clickable="true"
                                     android:focusable="true"
                                     android:gravity="center"
-                                    android:text="Video"
+                                    android:text="@string/mode_video"
                                     android:textColor="#99FFFFFF"
                                     android:textSize="12.5sp" />
 
@@ -208,7 +208,7 @@
                                     android:clickable="true"
                                     android:focusable="true"
                                     android:gravity="center"
-                                    android:text="Otomatis"
+                                    android:text="@string/mode_auto"
                                     android:textColor="#99FFFFFF"
                                     android:textSize="12.5sp" />
                             </LinearLayout>
@@ -329,7 +329,7 @@
                             android:layout_height="58dp"
                             android:background="@drawable/bg_hw_key"
                             android:clickable="true"
-                            android:contentDescription="Lampu Senter Manual"
+                            android:contentDescription="@string/cd_manual_torch"
                             android:focusable="true">
 
                             <View
@@ -372,7 +372,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Gaya Kilat"
+                                android:text="@string/sec_flash_styles"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -452,7 +452,7 @@
                                         android:layout_height="wrap_content"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Kilat Cepat"
+                                        android:text="@string/flash_snap_title"
                                         android:textColor="@color/accent_flash"
                                         android:textSize="14sp"
                                         android:textStyle="bold" />
@@ -463,7 +463,7 @@
                                         android:layout_marginTop="1dp"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Tajam, pas 240 ms"
+                                        android:text="@string/flash_snap_sub"
                                         android:textColor="@color/text_secondary"
                                         android:textSize="11sp" />
                                 </LinearLayout>
@@ -519,7 +519,7 @@
                                         android:layout_height="wrap_content"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Double TTL"
+                                        android:text="@string/flash_ttl_title"
                                         android:textColor="@color/text_primary"
                                         android:textSize="14sp"
                                         android:textStyle="bold" />
@@ -530,7 +530,7 @@
                                         android:layout_marginTop="1dp"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="2x kilat metering"
+                                        android:text="@string/flash_ttl_sub"
                                         android:textColor="@color/text_secondary"
                                         android:textSize="11sp" />
                                 </LinearLayout>
@@ -595,7 +595,7 @@
                                         android:layout_height="wrap_content"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Anti Red-Eye"
+                                        android:text="@string/flash_redeye_title"
                                         android:textColor="@color/text_primary"
                                         android:textSize="14sp"
                                         android:textStyle="bold" />
@@ -606,7 +606,7 @@
                                         android:layout_marginTop="1dp"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="3x pre-blip lembut"
+                                        android:text="@string/flash_redeye_sub"
                                         android:textColor="@color/text_secondary"
                                         android:textSize="11sp" />
                                 </LinearLayout>
@@ -662,7 +662,7 @@
                                         android:layout_height="wrap_content"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Strobe FX"
+                                        android:text="@string/flash_strobe_title"
                                         android:textColor="@color/text_primary"
                                         android:textSize="14sp"
                                         android:textStyle="bold" />
@@ -673,7 +673,7 @@
                                         android:layout_marginTop="1dp"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Kilat beruntun kreatif"
+                                        android:text="@string/flash_strobe_sub"
                                         android:textColor="@color/text_secondary"
                                         android:textSize="11sp" />
                                 </LinearLayout>
@@ -738,7 +738,7 @@
                                         android:layout_height="wrap_content"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Redup Halus"
+                                        android:text="@string/flash_fade_title"
                                         android:textColor="@color/text_primary"
                                         android:textSize="14sp"
                                         android:textStyle="bold" />
@@ -749,7 +749,7 @@
                                         android:layout_marginTop="1dp"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Lembut untuk portrait"
+                                        android:text="@string/flash_fade_sub"
                                         android:textColor="@color/text_secondary"
                                         android:textSize="11sp" />
                                 </LinearLayout>
@@ -805,7 +805,7 @@
                                         android:layout_height="wrap_content"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Malam &amp; HDR"
+                                        android:text="@string/flash_night_title"
                                         android:textColor="@color/text_primary"
                                         android:textSize="14sp"
                                         android:textStyle="bold" />
@@ -816,7 +816,7 @@
                                         android:layout_marginTop="1dp"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:text="Stabil untuk low-light"
+                                        android:text="@string/flash_night_sub"
                                         android:textColor="@color/text_secondary"
                                         android:textSize="11sp" />
                                 </LinearLayout>
@@ -831,7 +831,7 @@
                         android:layout_marginHorizontal="18dp"
                         android:layout_marginTop="24dp"
                         android:layout_marginBottom="10dp"
-                        android:text="Pengaturan Cahaya"
+                        android:text="@string/sec_light_settings"
                         android:textColor="@color/text_secondary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -866,7 +866,7 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Durasi Kilat"
+                                        android:text="@string/label_flash_duration"
                                         android:textColor="@color/text_secondary"
                                         android:textSize="12sp" />
 
@@ -901,7 +901,7 @@
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:layout_marginStart="6dp"
-                                            android:text="· Sync ideal"
+                                            android:text="@string/hint_dur_ideal"
                                             android:textColor="@color/accent_flash"
                                             android:textSize="11.5sp"
                                             android:textStyle="bold" />
@@ -1055,7 +1055,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:fontFamily="monospace"
-                                        android:text="240 · Pas"
+                                        android:text="@string/quick_240_ideal"
                                         android:textColor="@color/text_primary"
                                         android:textSize="11.5sp"
                                         android:textStyle="bold" />
@@ -1127,7 +1127,7 @@
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:text="Jumlah Kilat"
+                                            android:text="@string/label_strobe_count"
                                             android:textColor="@color/text_secondary"
                                             android:textSize="12sp" />
 
@@ -1193,7 +1193,7 @@
                                         <TextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:text="Jeda Antar Kilat"
+                                            android:text="@string/label_strobe_gap"
                                             android:textColor="@color/text_secondary"
                                             android:textSize="12sp" />
 
@@ -1268,7 +1268,7 @@
                                     android:id="@+id/tvLightPowerLabel"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Kekuatan Flash"
+                                    android:text="@string/label_flash_power"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="12sp" />
 
@@ -1295,7 +1295,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginStart="6dp"
                                         android:fontFamily="monospace"
-                                        android:text="· 1/1 Penuh"
+                                        android:text="@string/power_photo_full"
                                         android:textColor="@color/accent_flash"
                                         android:textSize="11.5sp"
                                         android:textStyle="bold" />
@@ -1399,7 +1399,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="LED perangkat ini mendukung mode On/Off standar (intensitas tetap 100%)."
+                            android:text="@string/note_on_off_hardware"
                             android:textColor="@color/text_muted"
                             android:textSize="11.5sp"
                             android:visibility="gone" />
@@ -1422,7 +1422,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Layar Bantu"
+                                android:text="@string/label_screen_bounce"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12.5sp"
                                 android:textStyle="bold" />
@@ -1430,7 +1430,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Softbox layar serempak LED"
+                                android:text="@string/sub_screen_bounce"
                                 android:textColor="@color/text_muted"
                                 android:textSize="11.5sp" />
                         </LinearLayout>
@@ -1465,7 +1465,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
-                                    android:text="Mati"
+                                    android:text="@string/bounce_off"
                                     android:textColor="@color/accent_flash"
                                     android:textSize="12.5sp"
                                     android:textStyle="bold" />
@@ -1474,7 +1474,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="monospace"
-                                    android:text="LED saja"
+                                    android:text="@string/bounce_off_sub"
                                     android:textColor="@color/text_muted"
                                     android:textSize="10sp" />
                             </LinearLayout>
@@ -1501,7 +1501,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
-                                    android:text="Putih"
+                                    android:text="@string/bounce_white"
                                     android:textColor="@color/text_primary"
                                     android:textSize="12.5sp"
                                     android:textStyle="bold" />
@@ -1536,7 +1536,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
-                                    android:text="Hangat"
+                                    android:text="@string/bounce_warm"
                                     android:textColor="@color/text_primary"
                                     android:textSize="12.5sp"
                                     android:textStyle="bold" />
@@ -1559,7 +1559,7 @@
                         android:layout_marginHorizontal="18dp"
                         android:layout_marginTop="24dp"
                         android:layout_marginBottom="10dp"
-                        android:text="Pemicu Otomatis"
+                        android:text="@string/sec_auto_triggers"
                         android:textColor="@color/text_secondary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -1591,7 +1591,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Ikuti Tombol Ace Pro 2"
+                                    android:text="@string/trig_reactive_title"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -1600,7 +1600,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:text="Menyala otomatis saat tombol fisik kamera ditekan"
+                                    android:text="@string/trig_reactive_sub"
                                     android:textColor="@color/text_muted"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -1636,7 +1636,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Tombol Volume &amp; Remote BT"
+                                    android:text="@string/trig_volume_title"
                                     android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -1645,7 +1645,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:text="Tekan tombol volume HP untuk jepret + flash"
+                                    android:text="@string/trig_volume_sub"
                                     android:textColor="@color/text_muted"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -1686,7 +1686,7 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Tepuk Tangan / Suara"
+                                        android:text="@string/trig_clap_title"
                                         android:textColor="@color/text_primary"
                                         android:textSize="14sp"
                                         android:textStyle="bold" />
@@ -1695,7 +1695,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="2dp"
-                                        android:text="Tepuk sekali untuk memicu jepretan jarak jauh"
+                                        android:text="@string/trig_clap_sub"
                                         android:textColor="@color/text_muted"
                                         android:textSize="12sp" />
                                 </LinearLayout>
@@ -1741,7 +1741,7 @@
                                         android:focusable="true"
                                         android:gravity="center"
                                         android:paddingHorizontal="12dp"
-                                        android:text="Uji Tepuk"
+                                        android:text="@string/btn_test_clap"
                                         android:textColor="@color/text_primary"
                                         android:textSize="11.5sp"
                                         android:textStyle="bold" />
@@ -1810,7 +1810,7 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Interval Otomatis"
+                                        android:text="@string/trig_interval_title"
                                         android:textColor="@color/text_primary"
                                         android:textSize="14sp"
                                         android:textStyle="bold" />
@@ -1820,7 +1820,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="2dp"
-                                        android:text="Jepret berulang tiap beberapa detik"
+                                        android:text="@string/trig_interval_sub_idle"
                                         android:textColor="@color/text_muted"
                                         android:textSize="12sp" />
                                 </LinearLayout>
@@ -1865,7 +1865,7 @@
                         android:layout_marginHorizontal="18dp"
                         android:layout_marginTop="24dp"
                         android:layout_marginBottom="10dp"
-                        android:text="Setelan &amp; Template"
+                        android:text="@string/sec_settings_templates"
                         android:textColor="@color/text_secondary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -1889,7 +1889,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:maxLines="1"
-                            android:text="Simpan"
+                            android:text="@string/btn_save"
                             android:textColor="@color/on_ble"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -1906,7 +1906,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:maxLines="1"
-                            android:text="Jadi Template"
+                            android:text="@string/btn_as_template"
                             android:textColor="@color/text_primary"
                             android:textSize="12.5sp"
                             android:textStyle="bold" />
@@ -1922,7 +1922,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:maxLines="1"
-                            android:text="Reset"
+                            android:text="@string/btn_reset"
                             android:textColor="@color/accent_rec"
                             android:textSize="12.5sp"
                             android:textStyle="bold" />
@@ -1976,7 +1976,7 @@
                                 android:layout_marginStart="10dp"
                                 android:fontFamily="monospace"
                                 android:letterSpacing="0.06"
-                                android:text="SETELAN AKTIF SAAT INI"
+                                android:text="@string/tpl_active_custom_badge"
                                 android:textColor="@color/text_muted"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
@@ -2026,7 +2026,7 @@
                                 android:focusable="true"
                                 android:gravity="center"
                                 android:maxLines="1"
-                                android:text="Simpan Jadi Template"
+                                android:text="@string/btn_save_as_template"
                                 android:textColor="@color/black"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -2042,7 +2042,7 @@
                                 android:focusable="true"
                                 android:gravity="center"
                                 android:maxLines="1"
-                                android:text="Reset"
+                                android:text="@string/btn_reset"
                                 android:textColor="@color/accent_rec"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -2063,7 +2063,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Template Saya"
+                            android:text="@string/sec_my_templates"
                             android:textColor="@color/text_secondary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -2073,7 +2073,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="monospace"
-                            android:text="0 tersimpan"
+                            android:text="0"
                             android:textColor="@color/text_muted"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -2094,7 +2094,7 @@
                             android:lineSpacingExtra="2dp"
                             android:paddingHorizontal="16dp"
                             android:paddingVertical="22dp"
-                            android:text="Belum ada template buatanmu. Atur kilat sesuai kondisi pemotretan, lalu ketuk Simpan Jadi Template di atas."
+                            android:text="@string/tpl_empty_hint"
                             android:textColor="@color/text_muted"
                             android:textSize="12.5sp" />
 
@@ -2119,7 +2119,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Template Bawaan"
+                            android:text="@string/sec_builtin_templates"
                             android:textColor="@color/text_secondary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -2128,7 +2128,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="monospace"
-                            android:text="4 preset"
+                            android:text="@string/tpl_builtin_count"
                             android:textColor="@color/text_muted"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -2161,55 +2161,60 @@
                 android:visibility="gone">
 
                 <LinearLayout
+                    android:id="@+id/cameraContentRoot"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:paddingTop="92dp"
                     android:paddingBottom="28dp">
 
-                    <!-- Full-Bleed Studio Ace Pro 2 Hardware Showcase -->
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="276dp"
-                        android:background="#060709">
-
-                        <ImageView
-                            android:id="@+id/ivAceProHero"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:paddingTop="32dp"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/img_ace_pro_studio" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="96dp"
-                            android:layout_gravity="top"
-                            android:background="@drawable/bg_hero_scrim_top" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="84dp"
-                            android:layout_gravity="bottom"
-                            android:background="@drawable/bg_hero_scrim_bottom" />
-                    </FrameLayout>
-
-                    <!-- Centered Camera Headline + Actuator Buttons -->
+                    <!-- Machined BLE Optical Sync Beacon Card (No Fake Camera Photo) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="16dp"
+                        android:background="@drawable/bg_card_surface"
                         android:gravity="center_horizontal"
                         android:orientation="vertical"
-                        android:paddingHorizontal="16dp">
+                        android:padding="20dp">
+
+                        <!-- Circular Anodized BLE Sync Beacon -->
+                        <FrameLayout
+                            android:id="@+id/boxCamBeaconRing"
+                            android:layout_width="76dp"
+                            android:layout_height="76dp"
+                            android:background="@drawable/bg_cam_badge_neutral">
+
+                            <ImageView
+                                android:id="@+id/ivCamBeaconIcon"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_bluetooth"
+                                app:tint="@color/text_secondary" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:id="@+id/tvCamHeroProto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.08"
+                            android:text="@string/cam_proto_direct"
+                            android:textColor="@color/text_muted"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tvCamHeroTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="6dp"
                             android:letterSpacing="-0.025"
-                            android:text="Hubungkan Ace Pro 2"
+                            android:text="@string/cam_hero_idle_title"
                             android:textColor="@color/text_primary"
-                            android:textSize="22sp"
+                            android:textSize="21sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -2218,10 +2223,10 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:gravity="center"
-                            android:paddingHorizontal="16dp"
-                            android:text="Nyalakan Ace Pro 2 di layar kamera biasa, lalu tekan Cari di bawah."
+                            android:paddingHorizontal="12dp"
+                            android:text="@string/cam_hero_idle_desc"
                             android:textColor="@color/text_secondary"
-                            android:textSize="13sp" />
+                            android:textSize="12.5sp" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -2277,7 +2282,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Kamera Terdekat"
+                            android:text="@string/sec_nearby_cameras"
                             android:textColor="@color/text_secondary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -2307,7 +2312,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:paddingVertical="22dp"
-                            android:text="Belum ada kamera terdeteksi. Pastikan Bluetooth HP dan Ace Pro 2 menyala."
+                            android:text="@string/scan_empty_hint"
                             android:textColor="@color/text_muted"
                             android:textSize="12.5sp" />
 
@@ -2325,7 +2330,7 @@
                         android:layout_marginHorizontal="18dp"
                         android:layout_marginTop="24dp"
                         android:layout_marginBottom="10dp"
-                        android:text="Koneksi Alternatif"
+                        android:text="@string/sec_alt_connection"
                         android:textColor="@color/text_secondary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -2341,7 +2346,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Mode Remote GPS"
+                            android:text="@string/gps_remote_title"
                             android:textColor="@color/text_primary"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -2351,7 +2356,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:lineSpacingExtra="2dp"
-                            android:text="Pakai jika kamera tidak muncul saat pindai. Aktifkan di sini, lalu di Ace Pro 2 geser bawah -> Bluetooth Remote -> pilih Insta360 GPS Remote."
+                            android:text="@string/gps_remote_desc"
                             android:textColor="@color/text_secondary"
                             android:textSize="12.5sp" />
 
@@ -2389,7 +2394,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
-                            android:text="Nonaktif"
+                            android:text="@string/remote_inactive"
                             android:textColor="@color/text_muted"
                             android:textSize="11.5sp" />
                     </LinearLayout>
@@ -2434,7 +2439,7 @@
                         android:layout_marginTop="1dp"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Belum terhubung · Ketuk untuk konek"
+                        android:text="@string/header_not_connected"
                         android:textColor="#CCFFFFFF"
                         android:textSize="11.5sp" />
                 </LinearLayout>
@@ -2446,7 +2451,7 @@
                     android:layout_marginEnd="8dp"
                     android:background="@drawable/bg_hw_glass_btn"
                     android:clickable="true"
-                    android:contentDescription="Mode Standby Layar Gelap OLED"
+                    android:contentDescription="@string/cd_standby_mode"
                     android:focusable="true">
 
                     <ImageView
@@ -2463,7 +2468,7 @@
                     android:layout_height="38dp"
                     android:background="@drawable/bg_hw_glass_btn"
                     android:clickable="true"
-                    android:contentDescription="Pengaturan Lanjutan"
+                    android:contentDescription="@string/cd_advanced_settings"
                     android:focusable="true">
 
                     <ImageView
@@ -2624,7 +2629,7 @@
                 android:layout_height="40dp"
                 android:background="@drawable/bg_hw_step_btn"
                 android:clickable="true"
-                android:contentDescription="Kembali"
+                android:contentDescription="@string/cd_back"
                 android:focusable="true">
 
                 <ImageView
@@ -2639,7 +2644,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:text="Pengaturan Lanjutan"
+                android:text="@string/adv_title"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -2660,13 +2665,76 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="32dp">
 
-                <!-- 1. Kalibrasi Jepret dari HP -->
+                <!-- 0. App Language (English Default / Bahasa Indonesia) -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:layout_marginBottom="10dp"
-                    android:text="Kalibrasi Jepret dari HP"
+                    android:text="@string/sec_language"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="22dp"
+                    android:background="@drawable/bg_card_surface"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:background="@drawable/bg_hw_well"
+                        android:orientation="horizontal"
+                        android:padding="4dp">
+
+                        <TextView
+                            android:id="@+id/segLangEn"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_hw_step_btn"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:text="@string/lang_english"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/segLangId"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:text="@string/lang_indonesian"
+                            android:textColor="@color/text_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="@string/lang_hint"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+
+                <!-- 1. Phone Shutter Calibration -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/sec_sync_calibration"
                     android:textColor="@color/text_secondary"
                     android:textSize="13.5sp"
                     android:textStyle="bold" />
@@ -2694,7 +2762,7 @@
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
-                            android:text="Shutter Dulu"
+                            android:text="@string/sync_shutter_first"
                             android:textColor="@color/text_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -2707,7 +2775,7 @@
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
-                            android:text="Flash Dulu"
+                            android:text="@string/sync_flash_first"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -2729,7 +2797,7 @@
                                 android:id="@+id/tvSyncOffsetLabel"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Jeda Setelah Shutter"
+                                android:text="@string/label_delay_after_shutter"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
 
@@ -2815,7 +2883,7 @@
                     android:layout_marginStart="4dp"
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="10dp"
-                    android:text="Protokol &amp; Perangkat"
+                    android:text="@string/sec_protocol_device"
                     android:textColor="@color/text_secondary"
                     android:textSize="13.5sp"
                     android:textStyle="bold" />
@@ -2830,7 +2898,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Format Protokol BLE"
+                        android:text="@string/label_ble_protocol"
                         android:textColor="@color/text_primary"
                         android:textSize="13.5sp"
                         android:textStyle="bold" />
@@ -2895,7 +2963,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="10dp"
                             android:layout_weight="1"
-                            android:text="Pantau status kamera cepat (200 ms)"
+                            android:text="@string/sw_fast_polling"
                             android:textColor="@color/text_primary"
                             android:textSize="13.5sp" />
 
@@ -2925,7 +2993,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="10dp"
                             android:layout_weight="1"
-                            android:text="Tampilkan semua perangkat Bluetooth"
+                            android:text="@string/sw_show_all_ble"
                             android:textColor="@color/text_primary"
                             android:textSize="13.5sp" />
 
@@ -2947,7 +3015,7 @@
                         android:id="@+id/tvTorchCapability"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Hardware Flash HP: mengecek..."
+                        android:text="@string/hw_flash_checking"
                         android:textColor="@color/text_muted"
                         android:textSize="11.5sp" />
                 </LinearLayout>
@@ -2966,7 +3034,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Diagnostik &amp; Log BLE"
+                        android:text="@string/sec_diagnostics"
                         android:textColor="@color/text_secondary"
                         android:textSize="13.5sp"
                         android:textStyle="bold" />
@@ -3043,7 +3111,7 @@
                                 android:focusable="true"
                                 android:fontFamily="monospace"
                                 android:gravity="center"
-                                android:text="Foto"
+                                android:text="@string/cmd_photo"
                                 android:textColor="@color/text_primary"
                                 android:textSize="11.5sp"
                                 android:textStyle="bold" />
@@ -3066,7 +3134,7 @@
                                 android:focusable="true"
                                 android:fontFamily="monospace"
                                 android:gravity="center"
-                                android:text="Rekam"
+                                android:text="@string/cmd_rec"
                                 android:textColor="@color/text_primary"
                                 android:textSize="11.5sp"
                                 android:textStyle="bold" />
@@ -3120,7 +3188,7 @@
                             android:focusable="true"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="4dp"
-                            android:text="Salin"
+                            android:text="@string/btn_copy_log"
                             android:textColor="@color/accent_ble"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -3133,7 +3201,7 @@
                             android:focusable="true"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="4dp"
-                            android:text="Hapus"
+                            android:text="@string/btn_clear_log"
                             android:textColor="@color/accent_rec"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -3152,7 +3220,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="monospace"
                             android:lineSpacingExtra="2dp"
-                            android:text="Menunggu aktivitas Bluetooth..."
+                            android:text="@string/log_waiting"
                             android:textColor="@color/text_secondary"
                             android:textIsSelectable="true"
                             android:textSize="10.5sp" />
@@ -3196,7 +3264,7 @@
                     android:focusable="true"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Reset Default"
+                    android:text="@string/btn_reset_default"
                     android:textColor="@color/accent_rec"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -3212,7 +3280,7 @@
                     android:focusable="true"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:text="Simpan Setelan"
+                    android:text="@string/btn_save_settings"
                     android:textColor="@color/on_ble"
                     android:textSize="13.5sp"
                     android:textStyle="bold" />
@@ -3259,7 +3327,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:letterSpacing="-0.02"
-                    android:text="Simpan Template Baru"
+                    android:text="@string/modal_save_tpl_title"
                     android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -3269,7 +3337,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:lineSpacingExtra="2dp"
-                    android:text="Simpan kombinasi kilat, durasi, urutan sync, dan kecerahan saat ini untuk dipakai ulang dalam 1 ketuk."
+                    android:text="@string/modal_save_tpl_desc"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -3290,7 +3358,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:text="Nama Template"
+                    android:text="@string/modal_save_tpl_name_label"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -3308,7 +3376,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@android:color/transparent"
-                        android:hint="Contoh: Kafe Malam, Street, Indoor"
+                        android:hint="@string/modal_save_tpl_name_hint"
                         android:imeOptions="actionDone"
                         android:importantForAutofill="no"
                         android:inputType="textCapWords"
@@ -3324,7 +3392,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:text="Kategori Kondisi"
+                    android:text="@string/modal_save_tpl_tag_label"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -3352,7 +3420,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:paddingHorizontal="14dp"
-                            android:text="Malam"
+                            android:text="@string/tag_night"
                             android:textColor="@color/accent_flash"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -3365,7 +3433,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:paddingHorizontal="14dp"
-                            android:text="Indoor"
+                            android:text="@string/tag_indoor"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
 
@@ -3377,7 +3445,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:paddingHorizontal="14dp"
-                            android:text="Outdoor"
+                            android:text="@string/tag_outdoor"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
 
@@ -3389,7 +3457,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:paddingHorizontal="14dp"
-                            android:text="Video"
+                            android:text="@string/tag_video"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
 
@@ -3401,7 +3469,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:paddingHorizontal="14dp"
-                            android:text="Kreatif"
+                            android:text="@string/tag_creative"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -3425,7 +3493,7 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
-                        android:text="Batal"
+                        android:text="@string/btn_cancel"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -3439,7 +3507,7 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
-                        android:text="Simpan Template"
+                        android:text="@string/btn_confirm_save_tpl"
                         android:textColor="@color/black"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -3481,7 +3549,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:letterSpacing="-0.02"
-                android:text="Reset ke Setelan Default?"
+                android:text="@string/modal_reset_title"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -3491,7 +3559,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:lineSpacingExtra="2dp"
-                android:text="Gaya kilat, durasi blip (240 ms), urutan sync (Shutter Dulu +50 ms), kekuatan flash, dan protokol BLE akan dikembalikan ke bawaan aplikasi. Template buatanmu tetap aman dan tidak terhapus."
+                android:text="@string/modal_reset_desc"
                 android:textColor="@color/text_secondary"
                 android:textSize="12.5sp" />
 
@@ -3513,7 +3581,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:text="Batal"
+                    android:text="@string/btn_cancel"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -3527,7 +3595,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:text="Ya, Reset Default"
+                    android:text="@string/btn_confirm_reset"
                     android:textColor="@color/accent_rec"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -3578,7 +3646,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="48dp"
-            android:text="Ketuk layar untuk keluar mode gelap"
+            android:text="@string/standby_tap_exit"
             android:textColor="#2F3440"
             android:textSize="12sp" />
     </LinearLayout>

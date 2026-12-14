@@ -1,6 +1,7 @@
 package com.aceflash.app.service
 
 import com.aceflash.app.ble.Insta360Protocol
+import com.aceflash.app.flash.AppLanguage
 import com.aceflash.app.flash.CameraOperatingMode
 import com.aceflash.app.flash.FlashType
 import com.aceflash.app.flash.ScreenBounceMode
@@ -12,12 +13,26 @@ import org.junit.Test
 class FlashTemplateTest {
 
     @Test
-    fun testBuiltInTemplatesAreCompleteAndValid() {
-        val builtIns = FlashTemplateCodec.builtInTemplates()
-        assertEquals(4, builtIns.size)
-        assertTrue(builtIns.all { it.isBuiltIn && it.id.startsWith("builtin_") && it.name.isNotBlank() })
-        assertTrue(builtIns.any { it.cameraMode == CameraOperatingMode.VIDEO_FILL })
-        assertTrue(builtIns.any { it.syncOrder == SyncOrder.FLASH_FIRST })
+    fun testDefaultLanguageIsEnglishAndResolvesTags() {
+        assertEquals(AppLanguage.ENGLISH, StudioSettings().appLanguage)
+        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromTag(null))
+        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromTag("en"))
+        assertEquals(AppLanguage.INDONESIAN, AppLanguage.fromTag("id"))
+        assertEquals(AppLanguage.INDONESIAN, AppLanguage.fromTag("in"))
+    }
+
+    @Test
+    fun testBuiltInTemplatesAreCompleteInEnglishAndIndonesian() {
+        val enList = FlashTemplateCodec.builtInTemplates(isIndonesian = false)
+        assertEquals(4, enList.size)
+        assertTrue(enList.all { it.isBuiltIn && it.id.startsWith("builtin_") && it.name.isNotBlank() })
+        assertTrue(enList.first().name.contains("Night Street"))
+        assertTrue(enList.any { it.cameraMode == CameraOperatingMode.VIDEO_FILL })
+        assertTrue(enList.any { it.syncOrder == SyncOrder.FLASH_FIRST })
+
+        val idList = FlashTemplateCodec.builtInTemplates(isIndonesian = true)
+        assertEquals(4, idList.size)
+        assertTrue(idList.first().name.contains("Street Malam"))
     }
 
     @Test
@@ -37,9 +52,9 @@ class FlashTemplateTest {
             volumeTriggerEnabled = false,
             wireFormat = Insta360Protocol.WireFormat.NETWORK_X5
         )
-        val tpl = FlashTemplate.fromSettings("  Kafe Malam  ", "Malam", custom)
-        assertEquals("Kafe Malam", tpl.name)
-        assertEquals("Malam", tpl.conditionTag)
+        val tpl = FlashTemplate.fromSettings("  Night Cafe  ", "Night", custom)
+        assertEquals("Night Cafe", tpl.name)
+        assertEquals("Night", tpl.conditionTag)
         assertEquals(CameraOperatingMode.AUTO, tpl.cameraMode)
         assertEquals(FlashType.TTL_DOUBLE, tpl.flashType)
         assertEquals(SyncOrder.FLASH_FIRST, tpl.syncOrder)
@@ -53,17 +68,18 @@ class FlashTemplateTest {
         assertEquals(false, tpl.reactiveKeyFlashEnabled)
         assertEquals(false, tpl.volumeTriggerEnabled)
         assertEquals(Insta360Protocol.WireFormat.NETWORK_X5, tpl.wireFormat)
-        assertTrue(tpl.summarySpec().contains("Flash Dulu +170ms"))
+        assertTrue(tpl.summarySpec(isIndonesian = false).contains("Flash First +170ms"))
+        assertTrue(tpl.summarySpec(isIndonesian = true).contains("Flash Dulu +170ms"))
     }
 
     @Test
     fun testSummarySpecReflectsPhotoAndVideoModes() {
-        val photo = FlashTemplateCodec.builtInTemplates().first()
-        assertTrue(photo.summarySpec().contains("Shutter Dulu +50ms"))
-        assertTrue(photo.summarySpec().contains("240ms"))
+        val photo = FlashTemplateCodec.builtInTemplates(false).first()
+        assertTrue(photo.summarySpec(false).contains("Shutter First +50ms"))
+        assertTrue(photo.summarySpec(false).contains("240ms"))
 
-        val video = FlashTemplateCodec.builtInTemplates().last()
-        assertTrue(video.summarySpec().contains("Video"))
-        assertTrue(video.summarySpec().contains("60%"))
+        val video = FlashTemplateCodec.builtInTemplates(false).last()
+        assertTrue(video.summarySpec(false).contains("Video"))
+        assertTrue(video.summarySpec(false).contains("60%"))
     }
 }

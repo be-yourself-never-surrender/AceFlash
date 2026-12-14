@@ -23,5 +23,5 @@ jobs:
           APK_FILE=$(ls releases/AceFlash-*.apk | sort -V | tail -n 1)
           gh release create "$TAG" "$APK_FILE" \
             --title "AceFlash ${TAG}" \
-            --notes "Rilis resmi AceFlash ${TAG} untuk Insta360 Ace Pro 2. 100% offline, ringan (6.2 MB), mendukung Android 8.0+ (multi-level LED pada Android 13+)." \
+            --notes "Official AceFlash ${TAG} release for Insta360 Ace Pro 2. 100% offline, lightweight Android BLE wireless flash and video fill-light controller with English default UI, Bahasa Indonesia switcher, condition templates, and persistent timing calibration." \
             --latest

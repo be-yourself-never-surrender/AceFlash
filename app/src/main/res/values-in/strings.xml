@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AceFlash</string>
+
+    <!-- Bottom Nav Tabs -->
+    <string name="tab_flash">Flash</string>
+    <string name="tab_template">Template</string>
+    <string name="tab_camera">Kamera</string>
+
+    <!-- Top Header & Content Descriptions -->
+    <string name="header_not_connected">Belum terhubung · Ketuk untuk konek</string>
+    <string name="header_connected_fmt">%1$s · Terhubung%2$s</string>
+    <string name="header_remote_connected">Ace Pro 2 · Remote GPS</string>
+    <string name="header_connecting">Menyambungkan ke Ace Pro 2...</string>
+    <string name="header_scanning">Mencari kamera terdekat...</string>
+    <string name="header_remote_ready">Remote GPS siap dipair dari kamera</string>
+    <string name="cd_standby_mode">Mode Standby Layar Gelap OLED</string>
+    <string name="cd_advanced_settings">Pengaturan Lanjutan</string>
+    <string name="cd_manual_torch">Lampu Senter Manual</string>
+    <string name="cd_back">Kembali</string>
+
+    <!-- Hero & Mode Rail -->
+    <string name="mode_photo">Foto</string>
+    <string name="mode_video">Video</string>
+    <string name="mode_auto">Otomatis</string>
+    <string name="mode_hint_photo">Siap ikut tombol fisik Ace Pro 2 (kilat tajam lalu mati)</string>
+    <string name="mode_hint_video">Menyala stabil saat rekam video, mati saat berhenti</string>
+    <string name="mode_hint_auto">Otomatis bedakan kilat Foto vs lampu Video dari kamera</string>
+    <string name="hero_subtitle_reactive_off">Mode tombol kamera sedang nonaktif</string>
+    <string name="hero_title_video_fmt">Lampu Video · %1$d%%</string>
+    <string name="hero_title_photo_fmt">%1$s · %2$d ms</string>
+    <string name="hero_status_firing_fmt">NYALA %1$d%% · %2$d%%</string>
+    <string name="hero_status_rec_fmt">REC %1$02d:%2$02d · %3$d%%</string>
+    <string name="hero_status_shooting_fmt">MEMOTRET · %1$d%%</string>
+    <string name="hero_status_ready_fmt">SIAP · %1$d%%</string>
+    <string name="hero_status_offline_fmt">OFFLINE · %1$d%%</string>
+    <string name="shutter_spec_video_fmt">Fill Video · %1$d%%</string>
+
+    <!-- Main Action Buttons -->
+    <string name="btn_fire_photo">Jepret + Flash</string>
+    <string name="btn_test_flash">Tes Kilat</string>
+    <string name="btn_torch_override">Senter</string>
+    <string name="btn_scan">Cari Ace Pro 2</string>
+    <string name="btn_stop_scan">Hentikan Pencarian</string>
+    <string name="btn_disconnect">Putuskan</string>
+    <string name="btn_start_remote">Aktifkan Mode Remote GPS</string>
+    <string name="btn_stop_remote">Matikan Mode Remote GPS</string>
+    <string name="btn_copy_log">Salin</string>
+    <string name="btn_clear_log">Hapus</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_save_settings">Simpan Setelan</string>
+    <string name="btn_as_template">Jadi Template</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_reset_default">Reset Default</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_delete">Hapus</string>
+
+    <!-- Section: Flash Styles -->
+    <string name="sec_flash_styles">Gaya Kilat</string>
+    <string name="flash_snap_title">Kilat Cepat</string>
+    <string name="flash_snap_sub">Tajam, pas 240 ms</string>
+    <string name="flash_ttl_title">Double TTL</string>
+    <string name="flash_ttl_sub">2x kilat metering</string>
+    <string name="flash_redeye_title">Anti Red-Eye</string>
+    <string name="flash_redeye_sub">3x pre-blip lembut</string>
+    <string name="flash_strobe_title">Strobe FX</string>
+    <string name="flash_strobe_sub">Kilat beruntun kreatif</string>
+    <string name="flash_fade_title">Redup Halus</string>
+    <string name="flash_fade_sub">Lembut untuk portrait</string>
+    <string name="flash_night_title">Malam &amp; HDR</string>
+    <string name="flash_night_sub">Stabil untuk low-light</string>
+
+    <!-- Section: Light Settings -->
+    <string name="sec_light_settings">Pengaturan Cahaya</string>
+    <string name="label_flash_duration">Durasi Kilat</string>
+    <string name="hint_dur_fast">· Kilat cepat</string>
+    <string name="hint_dur_ideal">· Sync ideal</string>
+    <string name="hint_dur_soft">· Eksposur lembut</string>
+    <string name="hint_dur_night">· Malam &amp; HDR</string>
+    <string name="quick_240_ideal">240 · Pas</string>
+    <string name="label_strobe_count">Jumlah Kilat</string>
+    <string name="label_strobe_gap">Jeda Antar Kilat</string>
+    <string name="label_flash_power">Kekuatan Flash</string>
+    <string name="label_video_brightness">Kecerahan Video</string>
+    <string name="power_fixed_100">· Tetap 100%</string>
+    <string name="power_vid_max">· Terang Maks</string>
+    <string name="power_vid_balanced">· Fill Seimbang</string>
+    <string name="power_vid_soft">· Fill Lembut</string>
+    <string name="power_vid_subtle">· Aksen Halus</string>
+    <string name="power_photo_full">· 1/1 Penuh</string>
+    <string name="power_photo_strong">· 3/4 Kuat</string>
+    <string name="power_photo_balanced">· 1/2 Seimbang</string>
+    <string name="power_photo_fill">· 1/4 Fill</string>
+    <string name="power_photo_soft">· 1/8 Lembut</string>
+    <string name="note_on_off_hardware">LED perangkat ini mendukung mode On/Off standar (intensitas tetap 100%).</string>
+
+    <!-- Screen Softbox -->
+    <string name="label_screen_bounce">Layar Bantu</string>
+    <string name="sub_screen_bounce">Softbox layar serempak LED</string>
+    <string name="bounce_off">Mati</string>
+    <string name="bounce_off_sub">LED saja</string>
+    <string name="bounce_white">Putih</string>
+    <string name="bounce_warm">Hangat</string>
+
+    <!-- Section: Auto Triggers -->
+    <string name="sec_auto_triggers">Pemicu Otomatis</string>
+    <string name="trig_reactive_title">Ikuti Tombol Ace Pro 2</string>
+    <string name="trig_reactive_sub">Menyala otomatis saat tombol fisik kamera ditekan</string>
+    <string name="trig_volume_title">Tombol Volume &amp; Remote BT</string>
+    <string name="trig_volume_sub">Tekan tombol volume HP untuk jepret + flash</string>
+    <string name="trig_clap_title">Tepuk Tangan / Suara</string>
+    <string name="trig_clap_sub">Tepuk sekali untuk memicu jepretan jarak jauh</string>
+    <string name="audio_level_fmt">Level audio · %1$d%%</string>
+    <string name="btn_test_clap">Uji Tepuk</string>
+    <string name="audio_sens_fmt">Sensitivitas: %1$d%%</string>
+    <string name="trig_interval_title">Interval Otomatis</string>
+    <string name="trig_interval_sub_idle">Jepret berulang tiap beberapa detik</string>
+    <string name="trig_interval_sub_active_fmt">Aktif · jepret otomatis tiap %1$d detik</string>
+    <string name="interval_gap_fmt">Jeda antar foto: %1$d dtk</string>
+
+    <!-- Section: Settings & Templates Quick Bar -->
+    <string name="sec_settings_templates">Setelan &amp; Template</string>
+
+    <!-- Tab 2: Templates -->
+    <string name="tpl_active_custom_badge">SETELAN KUSTOM AKTIF</string>
+    <string name="tpl_active_named_badge_fmt">TEMPLATE AKTIF · %1$s</string>
+    <string name="tpl_active_spec_fmt">%1$s · Layar %2$s</string>
+    <string name="btn_save_as_template">Simpan Jadi Template</string>
+    <string name="sec_my_templates">Template Saya</string>
+    <string name="tpl_saved_count_fmt">%1$d tersimpan</string>
+    <string name="tpl_empty_hint">Belum ada template buatanmu. Atur kilat sesuai kondisi pemotretan, lalu ketuk Simpan Jadi Template di atas.</string>
+    <string name="sec_builtin_templates">Template Bawaan</string>
+    <string name="tpl_builtin_count">4 preset</string>
+    <string name="tpl_state_active">AKTIF</string>
+    <string name="tpl_state_apply">PAKAI</string>
+
+    <!-- Tab 3: Camera -->
+    <string name="cam_proto_direct">BLE DIRECT · BE80</string>
+    <string name="cam_proto_remote">REMOTE GPS · CE80</string>
+    <string name="cam_hero_idle_title">Hubungkan Ace Pro 2</string>
+    <string name="cam_hero_idle_desc">Nyalakan Ace Pro 2 di layar kamera biasa, lalu tekan Cari di bawah.</string>
+    <string name="cam_hero_connected_desc_fmt">Terhubung otomatis%1$s</string>
+    <string name="cam_hero_batt_fmt"> · Baterai %1$d%%</string>
+    <string name="cam_hero_remote_desc">Terhubung melalui jalur Bluetooth Remote GPS</string>
+    <string name="cam_hero_scanning_title">Mencari Kamera...</string>
+    <string name="cam_hero_scanning_desc">Pastikan Ace Pro 2 menyala dan berada dekat perangkat ini.</string>
+    <string name="cam_hero_connecting_title">Menyambungkan...</string>
+    <string name="cam_hero_connecting_desc">Ketuk Accept apabila muncul konfirmasi di layar Ace Pro 2.</string>
+    <string name="sec_nearby_cameras">Kamera Terdekat</string>
+    <string name="scan_count_fmt">%1$d ditemukan</string>
+    <string name="scan_empty_hint">Belum ada kamera terdeteksi. Pastikan Bluetooth HP dan Ace Pro 2 menyala.</string>
+    <string name="signal_very_strong">Sinyal sangat kuat</string>
+    <string name="signal_strong">Sinyal kuat</string>
+    <string name="signal_fair">Sinyal sedang</string>
+    <string name="signal_weak">Sinyal lemah</string>
+    <string name="device_connected">Terhubung</string>
+    <string name="device_connect">Sambungkan</string>
+    <string name="sec_alt_connection">Koneksi Alternatif</string>
+    <string name="gps_remote_title">Mode Remote GPS</string>
+    <string name="gps_remote_desc">Pakai jika kamera tidak muncul saat pindai. Aktifkan di sini, lalu di Ace Pro 2 geser bawah -> Bluetooth Remote -> pilih Insta360 GPS Remote.</string>
+    <string name="remote_inactive">Nonaktif</string>
+    <string name="remote_error_fmt">Kendala: %1$s</string>
+    <string name="remote_connected">Terhubung ke Ace Pro 2 via Remote GPS</string>
+    <string name="remote_advertising">Siap dipair. Pilih Insta360 GPS Remote di layar Ace Pro 2.</string>
+    <string name="remote_starting">Menyiapkan mode Remote GPS...</string>
+
+    <!-- Panel 4: Advanced Settings -->
+    <string name="adv_title">Pengaturan Lanjutan</string>
+    <string name="sec_language">Bahasa Aplikasi</string>
+    <string name="lang_hint">Default English. Ubah bahasa kapan saja tanpa menghapus setelan atau template tersimpan.</string>
+    <string name="lang_english">English</string>
+    <string name="lang_indonesian">Indonesia</string>
+    <string name="sec_sync_calibration">Kalibrasi Jepret dari HP</string>
+    <string name="sync_shutter_first">Shutter Dulu</string>
+    <string name="sync_flash_first">Flash Dulu</string>
+    <string name="label_delay_after_shutter">Jeda Setelah Shutter</string>
+    <string name="label_prefire_before_shutter">Nyala Sebelum Shutter</string>
+    <string name="sec_protocol_device">Protokol &amp; Perangkat</string>
+    <string name="label_ble_protocol">Format Protokol BLE</string>
+    <string name="sw_fast_polling">Pantau status kamera cepat (200 ms)</string>
+    <string name="sw_show_all_ble">Tampilkan semua perangkat Bluetooth</string>
+    <string name="hw_flash_checking">Hardware Flash HP: mengecek...</string>
+    <string name="hw_flash_unavailable">Hardware Flash HP: Tidak tersedia</string>
+    <string name="hw_flash_multilevel_fmt">Hardware Flash HP: Multi-level aktif (1 sampai %1$d tingkat terang · Android 13+)</string>
+    <string name="hw_flash_standard">Hardware Flash HP: Siap (On/Off standar)</string>
+    <string name="sec_diagnostics">Diagnostik &amp; Log BLE</string>
+    <string name="log_count_fmt">%1$d log</string>
+    <string name="cmd_auth">Auth</string>
+    <string name="cmd_status">Status</string>
+    <string name="cmd_photo">Foto</string>
+    <string name="cmd_rec">Rekam</string>
+    <string name="cmd_stop">Stop</string>
+    <string name="log_waiting">Menunggu aktivitas Bluetooth...</string>
+
+    <!-- Modals -->
+    <string name="modal_save_tpl_title">Simpan Template Baru</string>
+    <string name="modal_save_tpl_desc">Simpan kombinasi kilat, durasi, urutan sync, dan kecerahan saat ini untuk dipakai ulang dalam 1 ketuk.</string>
+    <string name="modal_save_tpl_name_label">Nama Template</string>
+    <string name="modal_save_tpl_name_hint">Contoh: Kafe Malam, Street, Indoor</string>
+    <string name="modal_save_tpl_tag_label">Kategori Kondisi</string>
+    <string name="tag_night">Malam</string>
+    <string name="tag_indoor">Indoor</string>
+    <string name="tag_outdoor">Outdoor</string>
+    <string name="tag_video">Video</string>
+    <string name="tag_creative">Kreatif</string>
+    <string name="btn_confirm_save_tpl">Simpan Template</string>
+
+    <string name="modal_reset_title">Reset ke Setelan Default?</string>
+    <string name="modal_reset_desc">Gaya kilat, durasi blip (240 ms), urutan sync (Shutter Dulu +50 ms), kekuatan flash, dan protokol BLE akan dikembalikan ke bawaan aplikasi. Template buatanmu tetap aman dan tidak terhapus.</string>
+    <string name="btn_confirm_reset">Ya, Reset Default</string>
+
+    <!-- OLED Standby Overlay -->
+    <string name="standby_ready_fmt">%1$s · Siap otomatis</string>
+    <string name="standby_not_connected">Belum terhubung ke kamera</string>
+    <string name="standby_tap_exit">Ketuk layar untuk keluar mode gelap</string>
+
+    <!-- Toasts & Permissions -->
+    <string name="toast_ble_perm">Izin Bluetooth diperlukan agar bisa tersambung ke Ace Pro 2.</string>
+    <string name="toast_mic_perm">Izin Mikrofon diperlukan untuk pemicu tepuk tangan.</string>
+    <string name="toast_log_copied">Log berhasil disalin</string>
+    <string name="toast_enter_tpl_name">Isi nama template dulu ya</string>
+</resources>
